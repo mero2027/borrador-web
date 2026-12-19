@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Iglesia Pueblo de Dios, Bahía Blanca</title>
+<meta name="description" content="Nos reunimos los domingos a las 19:00 y los jueves a las 18:30 en Remedios de Escalada 1040, Bahía Blanca.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/montserrat@5/wght.css">
+<style>
+  :root {
+    --sello: #077CDB;   /* azul del logo */
+    --noche: #0F1B2D;   /* azul oscuro de los clips aprobados */
+    --sol: #FFD23F;     /* amarillo de los clips aprobados */
+    --papel: #F5F7FC;
+    --tinta-2: #43536B;
+    --linea: #D3DCEA;
+    --fuente: "Montserrat Variable", "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--noche);
+    font-family: var(--fuente);
+    font-weight: 500;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3, p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--sello); outline-offset: 3px; }
+
+  .ancho { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+  /* Aviso de borrador: se borra este bloque cuando la web sea la definitiva */
+  .aviso { background: #FFF1B8; font-size: .875rem; font-weight: 600; padding: .55rem 0; }
+
+  /* Portada */
+  .portada { padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2.75rem, 7vw, 5rem); }
+  .portada-grilla { display: grid; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+  .sello { width: clamp(9.5rem, 40vw, 22rem); }
+  h1 {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(2.9rem, 11.5vw, 6.5rem);
+    line-height: .92;
+    letter-spacing: -.015em;
+  }
+  .ciudad {
+    margin-top: .6rem;
+    font-weight: 800;
+    font-size: clamp(1.25rem, 3.4vw, 1.75rem);
+    line-height: 1.2;
+    color: var(--sello);
+  }
+  .entrada {
+    margin: 1.25rem 0 1.75rem;
+    max-width: 33ch;
+    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+  }
+  .boton {
+    display: inline-block;
+    padding: .95rem 1.6rem;
+    border-radius: 999px;
+    background: var(--noche);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .boton:hover { background: var(--sello); }
+
+  /* Horarios: la banda oscura, con el agua del logo como borde */
+  .ola {
+    display: block;
+    width: 100%;
+    height: clamp(18px, 3.2vw, 38px);
+    margin-bottom: -1px;
+    color: var(--noche);
+  }
+  .banda { background: var(--noche); color: #fff; padding: clamp(2.5rem, 7vw, 4.5rem) 0 clamp(3rem, 8vw, 5.5rem); }
+  .banda :focus-visible { outline-color: var(--sol); }
+  h2 {
+    font-weight: 800;
+    font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin-bottom: clamp(1.5rem, 4.5vw, 2.5rem);
+  }
+  .dias { display: grid; gap: clamp(2.25rem, 6vw, 4rem); }
+  .dia h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: #B9C7DC; margin-bottom: 1rem; }
+  .horario { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+  .horario li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.1rem; align-items: baseline; }
+  .hora {
+    font-weight: 900;
+    font-size: clamp(2.6rem, 9vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--sol);
+  }
+  .que { font-weight: 800; font-size: clamp(1.2rem, 3.2vw, 1.375rem); line-height: 1.2; }
+  .nota { grid-column: 1 / -1; margin-top: .7rem; max-width: 40ch; color: #CBD6E6; }
+
+  /* Dirección y contacto */
+  .datos { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+  .datos-grilla { display: grid; gap: clamp(2.75rem, 6vw, 4rem); }
+  .direccion {
+    font-style: normal;
+    font-weight: 800;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .ayuda { margin-top: .8rem; font-size: .9375rem; color: var(--tinta-2); }
+  .contacto { margin: 0; display: grid; gap: 1.1rem; }
+  .contacto dt { font-size: .9375rem; font-weight: 600; color: var(--tinta-2); }
+  .contacto dd { margin: 0; font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+
+  /* Pie */
+  .pie { border-top: 1px solid var(--linea); padding: 1.5rem 0 2.5rem; font-size: .9375rem; color: var(--tinta-2); }
+  .pie-fila { display: flex; align-items: center; gap: .9rem; }
+  .pie img { width: 3rem; flex: none; }
+  .pie strong { display: block; color: var(--noche); font-weight: 800; }
+
+  .solo-lectores {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  @media (min-width: 34rem) {
+    .nota { grid-column: 2; }
+  }
+  @media (min-width: 52rem) {
+    .portada-grilla { grid-template-columns: 1fr auto; }
+    .sello { order: 2; }
+    .dias { grid-template-columns: 1fr 1fr; }
+    .dia + .dia { border-left: 1px solid rgba(255, 255, 255, .18); padding-left: clamp(2rem, 5vw, 4rem); }
+    .datos-grilla { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<p class="aviso"><span class="ancho" style="display:block">Borrador para revisar. El mail y el teléfono todavía no son los definitivos.</span></p>
+
+<header class="portada">
+  <div class="ancho portada-grilla">
+    <img class="sello" src="logo.webp" width="640" height="640"
+         alt="Logo de la Iglesia Evangélica Bautista Pueblo de Dios, Bahía Blanca: una paloma sobre una Biblia abierta y el agua.">
+    <div>
+      <h1><span class="solo-lectores">Iglesia </span>Pueblo de Dios</h1>
+      <p class="ciudad">Bahía Blanca</p>
+      <p class="entrada">Nos reunimos los domingos a las 19:00 y los jueves a las 18:30 en Remedios de Escalada 1040.</p>
+      <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <svg class="ola" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 22 C100 6 200 6 300 22 S500 38 600 22 S800 6 900 22 S1100 38 1200 22 V40 H0 Z"/>
+  </svg>
+  <section class="banda" aria-labelledby="t-horarios">
+    <div class="ancho">
+      <h2 id="t-horarios">Cuándo nos reunimos</h2>
+      <div class="dias">
+        <div class="dia">
+          <h3>Domingo</h3>
+          <ul class="horario">
+            <li>
+              <time class="hora" datetime="18:30">18:30</time>
+              <p class="que">Merienda</p>
+              <p class="nota">Media hora antes del culto compartimos una merienda entre todos. Si venís por primera vez, es un buen momento para llegar: nos conocemos y pasamos juntos al culto.</p>
+            </li>
+            <li>
+              <time class="hora" datetime="19:00">19:00</time>
+              <p class="que">Culto general</p>
+            </li>
+          </ul>
+        </div>
+        <div class="dia">
+          <h3>Jueves</h3>
+          <ul class="horario">
+            <li>
+              <time class="hora" datetime="18:30">18:30</time>
+              <p class="que">Culto de adoración</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="datos">
+    <div class="ancho datos-grilla">
+      <div>
+        <h2>Dónde estamos</h2>
+        <address class="direccion">Remedios de Escalada 1040<br>Bahía Blanca</address>
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
+        <p class="ayuda">Abre Google Maps con el recorrido desde donde estés.</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <dl class="contacto">
+          <div>
+            <dt>Mail</dt>
+            <dd>-----@gmail.com</dd>
+          </div>
+          <div>
+            <dt>Teléfono</dt>
+            <dd>291-5------</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho pie-fila">
+    <img src="logo.webp" width="640" height="640" alt="">
+    <p><strong>Pueblo de Dios</strong>Remedios de Escalada 1040, Bahía Blanca</p>
+  </div>
+</footer>
+
+</body>
+</html>
