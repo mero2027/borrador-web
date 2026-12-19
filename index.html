@@ -292,7 +292,11 @@
   .areas li { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid #BCCDE3; }
   .areas h3 { font-size: clamp(1.35rem, 3.4vw, 1.75rem); letter-spacing: -.01em; margin-bottom: .35rem; }
 
-  /* Prédicas */
+  /* Cursos */
+  .cursos { display: grid; gap: 1.75rem; }
+  .cursos li { display: grid; gap: .5rem; justify-items: start; align-content: start; padding-top: 1.1rem; border-top: 2px solid var(--noche); }
+
+  /* Videos */
   .lista-videos { display: grid; }
   .lista-videos li { display: grid; gap: .35rem; justify-items: start; padding: 1.1rem 0; border-top: 1px solid var(--linea-noche); }
   .lista-videos li:last-child { border-bottom: 1px solid var(--linea-noche); }
@@ -335,6 +339,11 @@
   .ficha dd { font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.6rem); line-height: 1.25; overflow-wrap: anywhere; }
   .ficha dd .falta { font-weight: 600; font-size: 1.0625rem; }
 
+  .redes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+  .red { display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.15rem .7rem .95rem; border: 2px dashed rgba(255, 255, 255, .45); border-radius: 999px; font-weight: 800; line-height: 1.2; }
+  .red svg { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--sol); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .redes-ayuda { margin-top: 1rem; }
+
   /* Dónde estamos */
   .direccion { font-style: normal; font-weight: 800; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.15; margin: 1.25rem 0 .75rem; }
   .cuando { max-width: 34ch; margin-bottom: 1.5rem; }
@@ -353,7 +362,7 @@
   }
 
   @media (min-width: 40rem) {
-    .tres { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .tres, .cursos { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
     .equipo { grid-template-columns: repeat(4, 1fr); }
     .pastores-listas { grid-template-columns: 1fr 1fr; }
   }
@@ -366,10 +375,10 @@
     .dos--video { grid-template-columns: 3fr 2fr; }
     .areas { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4rem); }
   }
-  @media (min-width: 64rem) {
+  @media (min-width: 70rem) {
     .menu-boton { display: none; }
     .navegacion { display: block; position: static; background: none; border: 0; padding: 0; }
-    .navegacion ul { display: flex; align-items: center; gap: 1.35rem; }
+    .navegacion ul { display: flex; align-items: center; gap: 1.2rem; }
     .navegacion a:not(.boton) { padding: .4rem 0; font-size: .9375rem; font-weight: 600; }
     .navegacion a[aria-current] { box-shadow: inset 0 -3px var(--sello); }
     .navegacion .boton { margin: 0; padding: .6rem 1.1rem; font-size: .9375rem; }
@@ -399,7 +408,8 @@
       <ul>
         <li><a href="#quienes-somos">Quiénes somos</a></li>
         <li><a href="#que-hacemos">Qué hacemos</a></li>
-        <li><a href="#predicas">Prédicas</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#videos">Videos</a></li>
         <li><a href="#agenda">Agenda</a></li>
         <li><a href="#donde-estamos">Dónde estamos</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -585,7 +595,6 @@
         <li><h3>Alabanza</h3><p><span class="falta">Para quién es, día y hora.</span></p>
           <a class="boton boton--chico" href="https://claude.ai/artifact/1RyrByxDTsVeBDzjtNEDcq" target="_blank" rel="noopener">Cancionero del domingo</a></li>
         <li><h3>Barcas</h3><p><span class="falta">Qué son, dónde se juntan y cómo sumarse.</span></p></li>
-        <li><h3>Escuela de Vida</h3><p><span class="falta">Qué cursos hay y cuándo empiezan.</span></p></li>
       </ul>
 
       <aside class="nota">
@@ -602,32 +611,55 @@
     </div>
   </section>
 
-  <!-- PRÉDICAS -->
-  <section class="seccion seccion--noche oscuro" id="predicas">
+  <!-- CURSOS -->
+  <section class="seccion seccion--blanca" id="cursos">
     <div class="ancho">
-      <h2>Prédicas</h2>
-      <p class="intro"><span class="falta">Una línea que invite a escuchar antes de venir.</span></p>
+      <h2>Cursos</h2>
+      <p class="intro"><span class="falta">Una línea que cuente para qué son los cursos.</span></p>
+      <ul class="cursos bloque">
+        <li><h3><span class="falta">Nombre del curso</span></h3><p><span class="falta">Para quién es y qué se ve.</span></p><p><span class="falta">Cuánto dura y cuándo empieza.</span></p></li>
+        <li><h3><span class="falta">Nombre del curso</span></h3><p><span class="falta">Para quién es y qué se ve.</span></p><p><span class="falta">Cuánto dura y cuándo empieza.</span></p></li>
+        <li><h3><span class="falta">Nombre del curso</span></h3><p><span class="falta">Para quién es y qué se ve.</span></p><p><span class="falta">Cuánto dura y cuándo empieza.</span></p></li>
+      </ul>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Cursos</p>
+        <p>Acá va la lista de cursos de la iglesia, por ejemplo los de la Escuela de Vida.</p>
+        <ul>
+          <li>Los cursos: nombre, para quién es, cuánto dura y cuándo empieza.</li>
+          <li>Cómo se anota alguien y con quién habla.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Cursos"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="seccion seccion--noche oscuro" id="videos">
+    <div class="ancho">
+      <h2>Videos</h2>
+      <p class="intro"><span class="falta">Una línea que invite a mirar antes de venir.</span></p>
       <div class="dos dos--video bloque">
         <div class="video">
           <svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFD23F"/><path d="M26 20 46 32 26 44Z" fill="#0F1B2D"/></svg>
-          Video: la última prédica
+          Video principal: la última prédica o el que elijan
         </div>
         <ol class="lista-videos">
-          <li><strong><span class="falta">Título de la prédica</span></strong><span class="falta">Fecha y quién predicó</span></li>
-          <li><strong><span class="falta">Título de la prédica</span></strong><span class="falta">Fecha y quién predicó</span></li>
-          <li><strong><span class="falta">Título de la prédica</span></strong><span class="falta">Fecha y quién predicó</span></li>
+          <li><strong><span class="falta">Título del video</span></strong><span class="falta">Fecha y de qué se trata</span></li>
+          <li><strong><span class="falta">Título del video</span></strong><span class="falta">Fecha y de qué se trata</span></li>
+          <li><strong><span class="falta">Título del video</span></strong><span class="falta">Fecha y de qué se trata</span></li>
         </ol>
       </div>
 
       <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Prédicas</p>
-        <p>Deja escuchar a la iglesia antes de pisarla. Con un canal de YouTube, la última prédica aparece acá sola, sin tocar la web.</p>
+        <p class="nota-titulo">Nota para los pastores: Videos</p>
+        <p>Deja conocer a la iglesia antes de pisarla: prédicas, recortes del culto o lo que quieran mostrar. Con un canal de YouTube, el último video aparece acá solo, sin tocar la web.</p>
         <ul>
           <li>Un canal de YouTube de la iglesia, o los links de los videos.</li>
-          <li>Quién sube la prédica cada semana.</li>
+          <li>Quién sube los videos.</li>
           <li>Si se publica el culto entero, solo la prédica o recortes.</li>
         </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Prédicas"> Queremos esta sección</label>
+        <label class="elige"><input type="checkbox" data-seccion="Videos"> Queremos esta sección</label>
       </aside>
     </div>
   </section>
@@ -759,27 +791,23 @@
             <dd>291-5------</dd>
           </div>
         </dl>
-        <dl class="ficha">
-          <div>
-            <dt>Instagram</dt>
-            <dd><span class="falta">Cuenta de la iglesia</span></dd>
-          </div>
-          <div>
-            <dt>Facebook</dt>
-            <dd><span class="falta">Página de la iglesia</span></dd>
-          </div>
-          <div>
-            <dt>YouTube</dt>
-            <dd><span class="falta">Canal de la iglesia</span></dd>
-          </div>
-        </dl>
+        <div>
+          <h3>Redes</h3>
+          <ul class="redes">
+            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Instagram</span></li>
+            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="8" r="2.5"/><path d="M16 13.6c2.9-.3 5 1.8 5 4.9"/></svg>Facebook</span></li>
+            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>YouTube</span></li>
+            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>WhatsApp</span></li>
+          </ul>
+          <p class="redes-ayuda"><span class="falta">Cada botón abre su red cuando esté el link.</span></p>
+        </div>
       </div>
 
       <aside class="nota">
         <p class="nota-titulo">Nota para los pastores: Contacto</p>
         <ul>
           <li>El mail y el teléfono definitivos.</li>
-          <li>Las redes que quieren mostrar.</li>
+          <li>Los links de las redes que quieren mostrar.</li>
           <li>Quién contesta los mensajes.</li>
         </ul>
       </aside>
@@ -798,7 +826,7 @@
         </div>
         <div>
           <h3>Por ahora no</h3>
-          <ul id="lista-no"><li>Tu primera visita</li><li>Quiénes somos</li><li>Qué hacemos</li><li>Prédicas</li><li>Agenda</li><li>Pedido de oración</li><li>Ofrendas</li></ul>
+          <ul id="lista-no"><li>Tu primera visita</li><li>Quiénes somos</li><li>Qué hacemos</li><li>Cursos</li><li>Videos</li><li>Agenda</li><li>Pedido de oración</li><li>Ofrendas</li></ul>
         </div>
       </div>
       <div class="pastores-acciones">
