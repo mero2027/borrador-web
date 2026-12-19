@@ -11,17 +11,23 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/montserrat@5/wght.css">
 <style>
   :root {
-    --sello: #077CDB;   /* azul del logo */
-    --noche: #0F1B2D;   /* azul oscuro de los clips aprobados */
-    --sol: #FFD23F;     /* amarillo de los clips aprobados */
+    --sello: #077CDB;        /* azul del logo */
+    --sello-fuerte: #0668B8; /* el mismo azul, más oscuro, para fondos con texto blanco */
+    --cielo: #5CB1F5;
+    --noche: #0F1B2D;        /* azul oscuro de los clips aprobados */
+    --sol: #FFD23F;          /* amarillo de los clips aprobados */
     --papel: #F5F7FC;
+    --celeste: #E4EEFA;
     --tinta-2: #43536B;
     --linea: #D3DCEA;
+    --linea-noche: rgba(255, 255, 255, .18);
+    --nota: #FFF6CF;
     --fuente: "Montserrat Variable", "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     margin: 0;
     background: var(--papel);
@@ -31,41 +37,150 @@
     font-size: 1.0625rem;
     line-height: 1.55;
   }
-  img { max-width: 100%; height: auto; display: block; }
-  h1, h2, h3, p { margin: 0; }
+  img, iframe { max-width: 100%; display: block; }
+  img { height: auto; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; }
+  button, input, textarea { font: inherit; color: inherit; }
   :focus-visible { outline: 3px solid var(--sello); outline-offset: 3px; }
+  .oscuro :focus-visible { outline-color: var(--sol); }
+  [id] { scroll-margin-top: 5.5rem; }
 
-  .ancho { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  .ancho { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
 
-  /* Aviso de borrador: se borra este bloque cuando la web sea la definitiva */
-  .aviso { background: #FFF1B8; font-size: .875rem; font-weight: 600; padding: .55rem 0; }
+  /* ---------- Lo que es solo para los pastores (se borra en la versión final) ---------- */
+  .aviso { background: var(--nota); font-size: .875rem; font-weight: 600; padding: .6rem 0; }
+  .aviso-fila { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
+  .aviso-acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mini {
+    border: 2px solid var(--noche);
+    background: transparent;
+    border-radius: 999px;
+    padding: .3rem .85rem;
+    font-weight: 700;
+    font-size: .8125rem;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mini:hover { background: var(--noche); color: #fff; }
 
-  /* Portada */
-  .portada { padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2.75rem, 7vw, 5rem); }
-  .portada-grilla { display: grid; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
-  .sello { width: clamp(9.5rem, 40vw, 22rem); }
-  h1 {
-    font-weight: 900;
-    text-transform: uppercase;
-    font-size: clamp(2.9rem, 11.5vw, 6.5rem);
-    line-height: .92;
-    letter-spacing: -.015em;
+  .nota {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    max-width: 46rem;
+    background: var(--nota);
+    color: var(--noche);
+    border-left: 6px solid var(--sol);
+    border-radius: 0 .75rem .75rem 0;
+    padding: 1.1rem 1.25rem 1.25rem;
+    font-size: .975rem;
   }
-  .ciudad {
-    margin-top: .6rem;
-    font-weight: 800;
-    font-size: clamp(1.25rem, 3.4vw, 1.75rem);
-    line-height: 1.2;
-    color: var(--sello);
+  .nota-titulo { font-size: 1rem; font-weight: 800; line-height: 1.3; margin-bottom: .35rem; }
+  .nota ul { list-style: disc; padding-left: 1.2rem; margin: .5rem 0 0; }
+  .nota li + li { margin-top: .2rem; }
+  .elige {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    margin-top: 1rem;
+    padding: .6rem .9rem;
+    background: #fff;
+    border: 2px solid var(--noche);
+    border-radius: .6rem;
+    font-weight: 700;
+    cursor: pointer;
   }
-  .entrada {
-    margin: 1.25rem 0 1.75rem;
-    max-width: 33ch;
-    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+  .elige input { width: 1.25rem; height: 1.25rem; accent-color: var(--noche); flex: none; }
+  .tira-nota { padding-bottom: clamp(1rem, 3vw, 2rem); }
+  .tira-nota .nota { margin-top: clamp(1.25rem, 3vw, 2rem); }
+
+  .pastores { background: var(--nota); padding: clamp(3rem, 8vw, 5rem) 0; }
+  .pastores-listas { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
+  .pastores h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: .5rem; }
+  .pastores-listas ul { list-style: disc; padding-left: 1.2rem; }
+  .pastores-acciones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 2rem; }
+  .estado { font-weight: 600; min-height: 1.5em; }
+
+  body.sin-notas .nota,
+  body.sin-notas .tira-nota,
+  body.sin-notas .pastores,
+  body.sin-notas .aviso-texto { display: none; }
+
+  /* ---------- Espacios vacíos: lo que todavía no tiene contenido ---------- */
+  .falta {
+    background: rgba(7, 124, 219, .12);
+    color: var(--tinta-2);
+    font-style: italic;
+    border-radius: .3em;
+    padding: .05em .4em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
+  .oscuro .falta { background: rgba(255, 255, 255, .14); color: #DCE6F5; }
+  .seccion--celeste .falta { background: rgba(255, 255, 255, .75); }
+  .foto, .video {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: .95rem;
+    line-height: 1.35;
+  }
+  .foto {
+    aspect-ratio: 4 / 3;
+    color: #2B5A8A;
+    background: repeating-linear-gradient(135deg, #DCEBFA 0 14px, #E9F2FC 14px 28px);
+  }
+  .foto--alta { aspect-ratio: 4 / 5; }
+  .foto--baja { aspect-ratio: 16 / 9; }
+  .video {
+    aspect-ratio: 16 / 9;
+    color: #C6D3E6;
+    background: repeating-linear-gradient(135deg, #1B2B45 0 14px, #17253C 14px 28px);
+    align-content: center;
+    gap: .9rem;
+  }
+  .play { width: 4rem; height: 4rem; }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(245, 247, 252, .94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .cabecera-fila { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+  .marca {
+    display: flex; align-items: center; gap: .65rem;
+    text-decoration: none;
+    font-weight: 900; text-transform: uppercase; letter-spacing: -.01em;
+    font-size: 1.05rem; line-height: 1;
+  }
+  .marca img { width: 2.5rem; }
+  .menu-boton {
+    border: 2px solid var(--noche); background: transparent; border-radius: 999px;
+    padding: .45rem 1rem; font-weight: 800; font-size: .9375rem; cursor: pointer;
+  }
+  .navegacion {
+    display: none;
+    position: absolute; left: -1.25rem; right: -1.25rem; top: 100%;
+    background: var(--papel);
+    border-bottom: 1px solid var(--linea);
+    padding: .5rem 1.25rem 1.5rem;
+  }
+  .navegacion[data-abierta] { display: block; }
+  .navegacion a:not(.boton) { display: block; padding: .7rem 0; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+  .navegacion .boton { margin-top: .75rem; }
+
+  /* ---------- Botones ---------- */
   .boton {
     display: inline-block;
     padding: .95rem 1.6rem;
+    border: 2px solid var(--noche);
     border-radius: 999px;
     background: var(--noche);
     color: #fff;
@@ -73,58 +188,160 @@
     font-size: 1.0625rem;
     line-height: 1.2;
     text-decoration: none;
+    cursor: pointer;
   }
-  .boton:hover { background: var(--sello); }
+  .boton:hover { background: var(--sello); border-color: var(--sello); }
+  .boton--sol { background: var(--sol); border-color: var(--sol); color: var(--noche); }
+  .boton--sol:hover { background: #fff; border-color: #fff; }
+  .boton--linea { background: transparent; border-color: rgba(255, 255, 255, .7); color: #fff; }
+  .boton--linea:hover { background: #fff; border-color: #fff; color: var(--noche); }
+  .boton--clara { background: transparent; color: var(--noche); }
+  .boton--clara:hover { background: var(--noche); border-color: var(--noche); color: #fff; }
 
-  /* Horarios: la banda oscura, con el agua del logo como borde */
-  .ola {
-    display: block;
-    width: 100%;
-    height: clamp(18px, 3.2vw, 38px);
-    margin-bottom: -1px;
-    color: var(--noche);
+  /* ---------- Portada ---------- */
+  .portada { background: var(--noche); color: #fff; padding-top: clamp(2.25rem, 6vw, 4.5rem); }
+  .portada-grilla { display: grid; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+  .sello { width: clamp(8rem, 34vw, 21rem); }
+  .proxima {
+    display: inline-flex; align-items: center; gap: .6rem;
+    margin-bottom: 1.1rem;
+    padding: .45rem .95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    font-weight: 700; font-size: .9375rem; line-height: 1.3;
   }
-  .banda { background: var(--noche); color: #fff; padding: clamp(2.5rem, 7vw, 4.5rem) 0 clamp(3rem, 8vw, 5.5rem); }
-  .banda :focus-visible { outline-color: var(--sol); }
-  h2 {
-    font-weight: 800;
-    font-size: clamp(1.6rem, 4.5vw, 2.4rem);
-    line-height: 1.1;
-    letter-spacing: -.01em;
-    margin-bottom: clamp(1.5rem, 4.5vw, 2.5rem);
+  .proxima::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: var(--sol); }
+  h1 {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(2.9rem, 11.5vw, 6.5rem);
+    line-height: .92;
+    letter-spacing: -.015em;
   }
-  .dias { display: grid; gap: clamp(2.25rem, 6vw, 4rem); }
-  .dia h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: #B9C7DC; margin-bottom: 1rem; }
-  .horario { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
-  .horario li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.1rem; align-items: baseline; }
+  .ciudad { margin-top: .6rem; font-weight: 800; font-size: clamp(1.25rem, 3.4vw, 1.75rem); line-height: 1.2; color: var(--cielo); }
+  .bienvenida { margin: 1.25rem 0 1.75rem; max-width: 34ch; font-size: clamp(1.0625rem, 2.2vw, 1.25rem); }
+  .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .horarios {
+    display: grid; gap: 1.4rem;
+    margin-top: clamp(2.25rem, 6vw, 3.5rem);
+    padding: clamp(1.5rem, 4vw, 2.25rem) 0 clamp(1rem, 3vw, 1.75rem);
+    border-top: 1px solid var(--linea-noche);
+  }
+  .horarios li { display: grid; grid-template-columns: auto 1fr; column-gap: 1.1rem; align-items: baseline; }
+  .dia { grid-column: 1 / -1; font-weight: 700; font-size: 1rem; color: #B9C7DC; }
   .hora {
     font-weight: 900;
     font-size: clamp(2.6rem, 9vw, 3.6rem);
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: -.02em;
     font-variant-numeric: tabular-nums;
     color: var(--sol);
   }
   .que { font-weight: 800; font-size: clamp(1.2rem, 3.2vw, 1.375rem); line-height: 1.2; }
-  .nota { grid-column: 1 / -1; margin-top: .7rem; max-width: 40ch; color: #CBD6E6; }
+  .ola { display: block; width: 100%; height: clamp(18px, 3.2vw, 38px); margin-bottom: -1px; color: var(--papel); }
 
-  /* Dirección y contacto */
-  .datos { padding: clamp(3rem, 8vw, 5.5rem) 0; }
-  .datos-grilla { display: grid; gap: clamp(2.75rem, 6vw, 4rem); }
-  .direccion {
-    font-style: normal;
+  /* ---------- Secciones ---------- */
+  .seccion { padding: clamp(3.5rem, 9vw, 6.5rem) 0; }
+  .seccion--blanca { background: #fff; }
+  .seccion--celeste { background: var(--celeste); }
+  .seccion--noche { background: var(--noche); color: #fff; }
+  .seccion--sello { background: var(--sello-fuerte); color: #fff; }
+  h2 {
     font-weight: 800;
-    font-size: clamp(1.4rem, 4vw, 2rem);
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
+    font-size: clamp(1.9rem, 5.5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -.015em;
   }
+  h3 { font-weight: 800; font-size: 1.25rem; line-height: 1.2; }
+  .intro { margin-top: 1rem; max-width: 50ch; font-size: clamp(1.0625rem, 2vw, 1.2rem); }
+  .bloque { margin-top: clamp(2rem, 5vw, 3.25rem); }
+  .dos { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  .tres { display: grid; gap: 1.75rem; }
+  .tres h3, .texto h3 { margin-bottom: .5rem; }
+  .texto h3:not(:first-child) { margin-top: 2rem; }
+  .puntos { display: grid; gap: .6rem; }
+
+  /* Tu primera visita */
+  .preguntas { margin-top: 1rem; border-top: 1px solid var(--linea); }
+  .preguntas details { border-bottom: 1px solid var(--linea); }
+  .preguntas summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1rem 0;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .preguntas summary::-webkit-details-marker { display: none; }
+  .preguntas summary::after { content: "+"; flex: none; font-weight: 800; font-size: 1.5rem; line-height: 1; color: var(--sello); }
+  .preguntas details[open] summary::after { content: "\2212"; }
+  .preguntas details p { padding-bottom: 1.1rem; max-width: 60ch; }
+
+  /* Quiénes somos */
+  .equipo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1.25rem; margin-top: 1.25rem; }
+  .equipo li { display: grid; gap: .45rem; justify-items: start; }
+  .avatar {
+    width: min(100%, 8.5rem); aspect-ratio: 1; border-radius: 50%;
+    background: repeating-linear-gradient(135deg, #DCEBFA 0 12px, #E9F2FC 12px 24px);
+    margin-bottom: .35rem;
+  }
+  .equipo strong { font-weight: 800; }
+
+  /* Qué hacemos */
+  .areas { display: grid; border-top: 2px solid var(--noche); }
+  .areas li { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid #BCCDE3; }
+  .areas h3 { font-size: clamp(1.35rem, 3.4vw, 1.75rem); letter-spacing: -.01em; margin-bottom: .35rem; }
+
+  /* Prédicas */
+  .lista-videos { display: grid; }
+  .lista-videos li { display: grid; gap: .35rem; justify-items: start; padding: 1.1rem 0; border-top: 1px solid var(--linea-noche); }
+  .lista-videos li:last-child { border-bottom: 1px solid var(--linea-noche); }
+  .lista-videos strong { font-weight: 800; font-size: 1.125rem; }
+
+  /* Agenda */
+  .eventos { border-top: 1px solid var(--linea); }
+  .eventos li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--linea); }
+  .fecha {
+    display: grid; place-items: center; align-content: center;
+    width: 4.5rem; aspect-ratio: 1; border-radius: .75rem;
+    background: var(--noche); color: #fff;
+    font-weight: 800; font-size: .8125rem; line-height: 1.2; text-align: center;
+  }
+  .fecha b { display: block; font-weight: 900; font-size: 1.6rem; line-height: 1; color: var(--sol); }
+  .evento-datos { display: grid; gap: .35rem; justify-items: start; }
+  .evento-datos strong { font-weight: 800; font-size: 1.125rem; }
+
+  /* Pedido de oración */
+  .pedido { display: grid; gap: 1rem; background: #fff; color: var(--noche); border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2rem); }
+  .pedido :focus-visible { outline-color: var(--sello); }
+  .campo { display: grid; gap: .35rem; font-weight: 700; }
+  .campo input, .campo textarea {
+    width: 100%;
+    padding: .7rem .9rem;
+    border: 2px solid var(--linea);
+    border-radius: .6rem;
+    background: #fff;
+    font-weight: 500;
+  }
+  .campo textarea { min-height: 7rem; resize: vertical; }
+  .tilde { display: flex; gap: .65rem; align-items: flex-start; }
+  .tilde input { width: 1.25rem; height: 1.25rem; margin-top: .15rem; accent-color: var(--sello-fuerte); flex: none; }
+  .pedido .boton { justify-self: start; }
+
+  /* Ofrendas y contacto */
+  .ficha { display: grid; gap: 1.1rem; }
+  .ficha dt { font-size: .9375rem; font-weight: 600; color: var(--tinta-2); }
+  .oscuro .ficha dt { color: #B9C7DC; }
+  .ficha dd { font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+  .ficha dd .falta { font-weight: 600; font-size: 1.0625rem; }
+
+  /* Dónde estamos */
+  .direccion { font-style: normal; font-weight: 800; font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.15; margin: 1.25rem 0 .75rem; }
+  .cuando { max-width: 34ch; margin-bottom: 1.5rem; }
   .ayuda { margin-top: .8rem; font-size: .9375rem; color: var(--tinta-2); }
-  .contacto { margin: 0; display: grid; gap: 1.1rem; }
-  .contacto dt { font-size: .9375rem; font-weight: 600; color: var(--tinta-2); }
-  .contacto dd { margin: 0; font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+  .mapa { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 1rem; background: var(--celeste); }
 
   /* Pie */
-  .pie { border-top: 1px solid var(--linea); padding: 1.5rem 0 2.5rem; font-size: .9375rem; color: var(--tinta-2); }
+  .pie { padding: 1.5rem 0 2.5rem; font-size: .9375rem; color: var(--tinta-2); }
   .pie-fila { display: flex; align-items: center; gap: .9rem; }
   .pie img { width: 3rem; flex: none; }
   .pie strong { display: block; color: var(--noche); font-weight: 800; }
@@ -134,81 +351,402 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
-  @media (min-width: 34rem) {
-    .nota { grid-column: 2; }
+  @media (min-width: 40rem) {
+    .tres { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .equipo { grid-template-columns: repeat(4, 1fr); }
+    .pastores-listas { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 52rem) {
     .portada-grilla { grid-template-columns: 1fr auto; }
-    .sello { order: 2; }
-    .dias { grid-template-columns: 1fr 1fr; }
-    .dia + .dia { border-left: 1px solid rgba(255, 255, 255, .18); padding-left: clamp(2rem, 5vw, 4rem); }
-    .datos-grilla { grid-template-columns: 1fr 1fr; }
+    .portada-grilla .sello { order: 2; }
+    .horarios { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .horarios li { grid-template-columns: 1fr; row-gap: .15rem; }
+    .dos { grid-template-columns: 1fr 1fr; align-items: start; }
+    .dos--video { grid-template-columns: 3fr 2fr; }
+    .areas { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4rem); }
+  }
+  @media (min-width: 64rem) {
+    .menu-boton { display: none; }
+    .navegacion { display: block; position: static; background: none; border: 0; padding: 0; }
+    .navegacion ul { display: flex; align-items: center; gap: 1.35rem; }
+    .navegacion a:not(.boton) { padding: .4rem 0; font-size: .9375rem; font-weight: 600; }
+    .navegacion a[aria-current] { box-shadow: inset 0 -3px var(--sello); }
+    .navegacion .boton { margin: 0; padding: .6rem 1.1rem; font-size: .9375rem; }
   }
 </style>
 </head>
 <body>
 
-<p class="aviso"><span class="ancho" style="display:block">Borrador para revisar. El mail y el teléfono todavía no son los definitivos.</span></p>
-
-<header class="portada">
-  <div class="ancho portada-grilla">
-    <img class="sello" src="logo.webp" width="640" height="640"
-         alt="Logo de la Iglesia Evangélica Bautista Pueblo de Dios, Bahía Blanca: una paloma sobre una Biblia abierta y el agua.">
-    <div>
-      <h1><span class="solo-lectores">Iglesia </span>Pueblo de Dios</h1>
-      <p class="ciudad">Bahía Blanca</p>
-      <p class="entrada">Nos reunimos los domingos a las 19:00 y los jueves a las 18:30 en Remedios de Escalada 1040.</p>
-      <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
+<div class="aviso">
+  <div class="ancho aviso-fila">
+    <p class="aviso-texto">Borrador para elegir. Lo celeste con rayas todavía no tiene contenido. Los recuadros amarillos son notas para los pastores.</p>
+    <div class="aviso-acciones">
+      <button class="mini" type="button" id="alternar-notas" aria-pressed="false">Ver sin notas</button>
+      <a class="mini aviso-texto" href="#elegir">Ir al resumen</a>
     </div>
+  </div>
+</div>
+
+<header class="cabecera">
+  <div class="ancho cabecera-fila">
+    <a class="marca" href="#inicio">
+      <img src="logo.webp" width="640" height="640" alt="">
+      Pueblo de Dios
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion">Menú</button>
+    <nav class="navegacion" id="navegacion" aria-label="Secciones">
+      <ul>
+        <li><a href="#quienes-somos">Quiénes somos</a></li>
+        <li><a href="#que-hacemos">Qué hacemos</a></li>
+        <li><a href="#predicas">Prédicas</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#donde-estamos">Dónde estamos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a class="boton" href="#soy-nuevo">Soy nuevo</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
 <main>
-  <svg class="ola" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="currentColor" d="M0 22 C100 6 200 6 300 22 S500 38 600 22 S800 6 900 22 S1100 38 1200 22 V40 H0 Z"/>
-  </svg>
-  <section class="banda" aria-labelledby="t-horarios">
+
+  <!-- PORTADA -->
+  <section class="portada oscuro" id="inicio">
     <div class="ancho">
-      <h2 id="t-horarios">Cuándo nos reunimos</h2>
-      <div class="dias">
-        <div class="dia">
-          <h3>Domingo</h3>
-          <ul class="horario">
-            <li>
-              <time class="hora" datetime="18:30">18:30</time>
-              <p class="que">Merienda</p>
-              <p class="nota">Media hora antes del culto compartimos una merienda entre todos. Si venís por primera vez, es un buen momento para llegar: nos conocemos y pasamos juntos al culto.</p>
-            </li>
-            <li>
-              <time class="hora" datetime="19:00">19:00</time>
-              <p class="que">Culto general</p>
-            </li>
+      <div class="portada-grilla">
+        <img class="sello" src="logo.webp" width="640" height="640"
+             alt="Logo de la Iglesia Evangélica Bautista Pueblo de Dios, Bahía Blanca: una paloma sobre una Biblia abierta y el agua.">
+        <div>
+          <p class="proxima" id="proxima">Domingos 19:00 y jueves 18:30</p>
+          <h1><span class="solo-lectores">Iglesia </span>Pueblo de Dios</h1>
+          <p class="ciudad">Bahía Blanca</p>
+          <p class="bienvenida"><span class="falta">Frase de bienvenida de la iglesia, en una línea.</span></p>
+          <div class="acciones">
+            <a class="boton boton--sol" href="#soy-nuevo">Soy nuevo</a>
+            <a class="boton boton--linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+      <ul class="horarios" aria-label="Horarios de las reuniones">
+        <li>
+          <span class="dia">Domingo</span>
+          <time class="hora" datetime="18:30">18:30</time>
+          <span class="que">Merienda</span>
+        </li>
+        <li>
+          <span class="dia">Domingo</span>
+          <time class="hora" datetime="19:00">19:00</time>
+          <span class="que">Culto general</span>
+        </li>
+        <li>
+          <span class="dia">Jueves</span>
+          <time class="hora" datetime="18:30">18:30</time>
+          <span class="que">Culto de adoración</span>
+        </li>
+      </ul>
+    </div>
+    <svg class="ola" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 22 C100 6 200 6 300 22 S500 38 600 22 S800 6 900 22 S1100 38 1200 22 V40 H0 Z"/>
+    </svg>
+  </section>
+
+  <div class="tira-nota">
+    <div class="ancho">
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: la portada</p>
+        <p>Es lo primero que se ve. El cartel de arriba calcula solo cuál es la próxima reunión.</p>
+        <ul>
+          <li>Una frase de bienvenida de una línea.</li>
+          <li>Si quieren una foto o un video del culto de fondo, como usa Hillsong, el material. Si no, queda así.</li>
+          <li>Quién avisa cuando un día no hay reunión, para poner un cartel.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SOY NUEVO -->
+  <section class="seccion" id="soy-nuevo">
+    <div class="ancho">
+      <div class="dos">
+        <div>
+          <h2>Tu primera visita</h2>
+          <p class="intro">Los domingos, media hora antes del culto, compartimos una merienda entre todos. Si venís por primera vez, es un buen momento para llegar: nos conocemos y pasamos juntos al culto.</p>
+        </div>
+        <div class="foto">Foto: la merienda o la entrada un domingo</div>
+      </div>
+
+      <div class="tres bloque">
+        <div>
+          <h3>Cuánto dura</h3>
+          <p><span class="falta">Cuánto dura el culto y cómo es, en dos renglones.</span></p>
+        </div>
+        <div>
+          <h3>Si venís con chicos</h3>
+          <p><span class="falta">Qué hay para los chicos durante la reunión.</span></p>
+        </div>
+        <div>
+          <h3>Cómo llegar</h3>
+          <p><span class="falta">Dónde estacionar y qué colectivos pasan cerca.</span></p>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>Lo que se pregunta la primera vez</h3>
+        <div class="preguntas">
+          <details>
+            <summary>¿Tengo que avisar antes de ir?</summary>
+            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+          </details>
+          <details>
+            <summary>¿Cómo tengo que ir vestido?</summary>
+            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+          </details>
+          <details>
+            <summary>¿Puedo ir si no soy de ninguna iglesia?</summary>
+            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+          </details>
+          <details>
+            <summary>¿Me van a pedir algo?</summary>
+            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+          </details>
+        </div>
+      </div>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Tu primera visita</p>
+        <p>Es la sección para quien nunca vino. Las iglesias grandes la ponen primera.</p>
+        <ul>
+          <li>Cuánto dura el culto.</li>
+          <li>Qué hay para los chicos.</li>
+          <li>Dónde se estaciona y qué colectivos pasan.</li>
+          <li>Las preguntas que les hacen siempre, con su respuesta.</li>
+          <li>Una foto de la merienda o de la entrada.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Tu primera visita"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section class="seccion seccion--blanca" id="quienes-somos">
+    <div class="ancho">
+      <h2>Quiénes somos</h2>
+      <div class="dos bloque">
+        <div class="texto">
+          <h3>Nuestra historia</h3>
+          <p><span class="falta">La historia de la iglesia en pocos renglones: cuándo empezó y los momentos importantes.</span></p>
+          <h3>En qué creemos</h3>
+          <ul class="puntos">
+            <li><span class="falta">Primer punto de lo que creemos.</span></li>
+            <li><span class="falta">Segundo punto.</span></li>
+            <li><span class="falta">Tercer punto.</span></li>
+            <li><span class="falta">Cuarto punto.</span></li>
           </ul>
         </div>
-        <div class="dia">
-          <h3>Jueves</h3>
-          <ul class="horario">
-            <li>
-              <time class="hora" datetime="18:30">18:30</time>
-              <p class="que">Culto de adoración</p>
-            </li>
-          </ul>
+        <div class="foto">Foto: el templo o una foto de los comienzos</div>
+      </div>
+
+      <div class="bloque">
+        <h3>Equipo pastoral</h3>
+        <ul class="equipo">
+          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
+          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
+          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
+          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
+        </ul>
+      </div>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Quiénes somos</p>
+        <p>Cuenta de dónde viene la iglesia, qué cree y quién la conduce.</p>
+        <ul>
+          <li>La historia en 5 a 10 renglones.</li>
+          <li>Lo que creen, en 4 o 5 puntos.</li>
+          <li>Quiénes van en el equipo pastoral: nombre y rol.</li>
+          <li>Si cada uno va con foto, con una ilustración o solo con el nombre.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Quiénes somos"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- QUÉ HACEMOS -->
+  <section class="seccion seccion--celeste" id="que-hacemos">
+    <div class="ancho">
+      <h2>Qué hacemos</h2>
+      <p class="intro"><span class="falta">Una o dos líneas que presenten la vida de la iglesia durante la semana.</span></p>
+      <ul class="areas bloque">
+        <li><h3>Niños</h3><p><span class="falta">Para quién es, día y hora.</span></p></li>
+        <li><h3>Adolescentes</h3><p><span class="falta">Para quién es, día y hora.</span></p></li>
+        <li><h3>Jóvenes</h3><p><span class="falta">Para quién es, día y hora.</span></p></li>
+        <li><h3>Mujeres</h3><p><span class="falta">Para quién es, día y hora.</span></p></li>
+        <li><h3>Varones</h3><p><span class="falta">Para quién es, día y hora.</span></p></li>
+        <li><h3>Alabanza</h3><p><span class="falta">Para quién es, día y hora.</span></p></li>
+        <li><h3>Barcas</h3><p><span class="falta">Qué son, dónde se juntan y cómo sumarse.</span></p></li>
+        <li><h3>Escuela de Vida</h3><p><span class="falta">Qué cursos hay y cuándo empiezan.</span></p></li>
+      </ul>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Qué hacemos</p>
+        <p>Los nombres de arriba son ejemplos. Ustedes dicen cuáles van y cómo se llaman.</p>
+        <ul>
+          <li>La lista de áreas que quieren mostrar.</li>
+          <li>Una línea por área: para quién es, día y hora.</li>
+          <li>Si quieren un contacto por área, para que escriban directo.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Qué hacemos"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRÉDICAS -->
+  <section class="seccion seccion--noche oscuro" id="predicas">
+    <div class="ancho">
+      <h2>Prédicas</h2>
+      <p class="intro"><span class="falta">Una línea que invite a escuchar antes de venir.</span></p>
+      <div class="dos dos--video bloque">
+        <div class="video">
+          <svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFD23F"/><path d="M26 20 46 32 26 44Z" fill="#0F1B2D"/></svg>
+          Video: la última prédica
         </div>
+        <ol class="lista-videos">
+          <li><strong><span class="falta">Título de la prédica</span></strong><span class="falta">Fecha y quién predicó</span></li>
+          <li><strong><span class="falta">Título de la prédica</span></strong><span class="falta">Fecha y quién predicó</span></li>
+          <li><strong><span class="falta">Título de la prédica</span></strong><span class="falta">Fecha y quién predicó</span></li>
+        </ol>
+      </div>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Prédicas</p>
+        <p>Deja escuchar a la iglesia antes de pisarla. Con un canal de YouTube, la última prédica aparece acá sola, sin tocar la web.</p>
+        <ul>
+          <li>Un canal de YouTube de la iglesia, o los links de los videos.</li>
+          <li>Quién sube la prédica cada semana.</li>
+          <li>Si se publica el culto entero, solo la prédica o recortes.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Prédicas"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="seccion" id="agenda">
+    <div class="ancho">
+      <h2>Agenda</h2>
+      <p class="intro"><span class="falta">Lo que viene: reuniones especiales, bautismos, encuentros.</span></p>
+      <ul class="eventos bloque">
+        <li>
+          <span class="fecha"><b>00</b>mes</span>
+          <div class="evento-datos"><strong><span class="falta">Nombre del evento</span></strong><span class="falta">Hora y lugar</span></div>
+        </li>
+        <li>
+          <span class="fecha"><b>00</b>mes</span>
+          <div class="evento-datos"><strong><span class="falta">Nombre del evento</span></strong><span class="falta">Hora y lugar</span></div>
+        </li>
+        <li>
+          <span class="fecha"><b>00</b>mes</span>
+          <div class="evento-datos"><strong><span class="falta">Nombre del evento</span></strong><span class="falta">Hora y lugar</span></div>
+        </li>
+      </ul>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Agenda</p>
+        <p>Sirve solo si alguien la mantiene al día. Se puede conectar a un calendario de Google y cargar los eventos desde el celular.</p>
+        <ul>
+          <li>Los próximos eventos: nombre, día, hora y lugar.</li>
+          <li>Quién carga las novedades.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Agenda"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PEDIDO DE ORACIÓN -->
+  <section class="seccion seccion--sello oscuro" id="oracion">
+    <div class="ancho">
+      <div class="dos">
+        <div>
+          <h2>¿Querés que oremos por vos?</h2>
+          <p class="intro"><span class="falta">Un mensaje corto de los pastores para quien escribe.</span></p>
+        </div>
+        <form class="pedido" id="pedido" novalidate>
+          <label class="campo">Tu nombre (si querés)
+            <input type="text" name="nombre" autocomplete="given-name">
+          </label>
+          <label class="campo">Tu pedido
+            <textarea name="pedido"></textarea>
+          </label>
+          <label class="tilde"><input type="checkbox" name="contacto"> Quiero que alguien de la iglesia me escriba</label>
+          <button class="boton" type="submit">Enviar pedido</button>
+          <p class="estado" id="pedido-estado" role="status"></p>
+        </form>
+      </div>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Pedido de oración</p>
+        <p>Hoy es una demostración: no envía ni guarda nada. Cuando esté definido, el pedido le llega a la persona que ustedes elijan.</p>
+        <ul>
+          <li>Quién recibe los pedidos y quién responde.</li>
+          <li>Por dónde llegan: WhatsApp o mail.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Pedido de oración"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- OFRENDAS -->
+  <section class="seccion seccion--blanca" id="ofrendas">
+    <div class="ancho">
+      <h2>Ofrendas</h2>
+      <p class="intro"><span class="falta">Un texto corto que explique para qué se usan.</span></p>
+      <dl class="ficha bloque">
+        <div>
+          <dt>Alias</dt>
+          <dd><span class="falta">Alias de la cuenta de la iglesia</span></dd>
+        </div>
+        <div>
+          <dt>Titular</dt>
+          <dd><span class="falta">A nombre de quién está la cuenta</span></dd>
+        </div>
+      </dl>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Ofrendas</p>
+        <p>Es opcional. Las iglesias grandes la tienen a la vista; ustedes deciden si va y con qué palabras.</p>
+        <ul>
+          <li>Si quieren que esté.</li>
+          <li>El alias y el titular de la cuenta.</li>
+          <li>El texto que la acompaña.</li>
+        </ul>
+        <label class="elige"><input type="checkbox" data-seccion="Ofrendas"> Queremos esta sección</label>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DÓNDE ESTAMOS -->
+  <section class="seccion" id="donde-estamos">
+    <div class="ancho">
+      <div class="dos">
+        <div>
+          <h2>Dónde estamos</h2>
+          <address class="direccion">Remedios de Escalada 1040<br>Bahía Blanca</address>
+          <p class="cuando">Domingos a las 19:00, con merienda desde las 18:30. Jueves a las 18:30.</p>
+          <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
+          <p class="ayuda">Abre Google Maps con el recorrido desde donde estés.</p>
+          <div class="foto foto--baja bloque">Foto: el frente del templo, para reconocerlo al llegar</div>
+        </div>
+        <iframe class="mapa" title="Mapa: Remedios de Escalada 1040, Bahía Blanca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina&amp;z=16&amp;output=embed"></iframe>
       </div>
     </div>
   </section>
 
-  <section class="datos">
-    <div class="ancho datos-grilla">
-      <div>
-        <h2>Dónde estamos</h2>
-        <address class="direccion">Remedios de Escalada 1040<br>Bahía Blanca</address>
-        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
-        <p class="ayuda">Abre Google Maps con el recorrido desde donde estés.</p>
-      </div>
-      <div>
-        <h2>Contacto</h2>
-        <dl class="contacto">
+  <!-- CONTACTO -->
+  <section class="seccion seccion--noche oscuro" id="contacto">
+    <div class="ancho">
+      <h2>Contacto</h2>
+      <div class="dos bloque">
+        <dl class="ficha">
           <div>
             <dt>Mail</dt>
             <dd>-----@gmail.com</dd>
@@ -218,9 +756,56 @@
             <dd>291-5------</dd>
           </div>
         </dl>
+        <dl class="ficha">
+          <div>
+            <dt>Instagram</dt>
+            <dd><span class="falta">Cuenta de la iglesia</span></dd>
+          </div>
+          <div>
+            <dt>Facebook</dt>
+            <dd><span class="falta">Página de la iglesia</span></dd>
+          </div>
+          <div>
+            <dt>YouTube</dt>
+            <dd><span class="falta">Canal de la iglesia</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="nota">
+        <p class="nota-titulo">Nota para los pastores: Contacto</p>
+        <ul>
+          <li>El mail y el teléfono definitivos.</li>
+          <li>Las redes que quieren mostrar.</li>
+          <li>Quién contesta los mensajes.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESUMEN PARA LOS PASTORES -->
+  <section class="pastores" id="elegir">
+    <div class="ancho">
+      <h2>Para los pastores: lo que eligieron</h2>
+      <p class="intro">Marquen "Queremos esta sección" en cada recuadro amarillo. Acá queda el resumen para mandarlo. La portada con los horarios, Dónde estamos y Contacto van siempre.</p>
+      <div class="pastores-listas">
+        <div>
+          <h3>Van</h3>
+          <ul id="lista-si"><li>Todavía no marcaron ninguna.</li></ul>
+        </div>
+        <div>
+          <h3>Por ahora no</h3>
+          <ul id="lista-no"><li>Tu primera visita</li><li>Quiénes somos</li><li>Qué hacemos</li><li>Prédicas</li><li>Agenda</li><li>Pedido de oración</li><li>Ofrendas</li></ul>
+        </div>
+      </div>
+      <div class="pastores-acciones">
+        <a class="boton" id="enviar-wa" href="https://wa.me/?text=Web%20de%20Pueblo%20de%20Dios" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button class="boton boton--clara" type="button" id="copiar">Copiar el resumen</button>
+        <p class="estado" id="copiar-estado" role="status"></p>
       </div>
     </div>
   </section>
+
 </main>
 
 <footer class="pie">
@@ -229,6 +814,144 @@
     <p><strong>Pueblo de Dios</strong>Remedios de Escalada 1040, Bahía Blanca</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Menú del celular
+  var boton = document.querySelector(".menu-boton");
+  var nav = document.getElementById("navegacion");
+  boton.addEventListener("click", function () {
+    var abierta = nav.toggleAttribute("data-abierta");
+    boton.setAttribute("aria-expanded", String(abierta));
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) {
+      nav.removeAttribute("data-abierta");
+      boton.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Próxima reunión, calculada con la hora de Bahía Blanca
+  var reuniones = [
+    { dia: 0, minuto: 19 * 60, hora: "19:00", nombreDia: "domingo", nombre: "culto general" },
+    { dia: 4, minuto: 18 * 60 + 30, hora: "18:30", nombreDia: "jueves", nombre: "culto de adoración" }
+  ];
+  function ahoraEnBahia() {
+    try {
+      var partes = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Argentina/Buenos_Aires",
+        weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date());
+      var v = {};
+      partes.forEach(function (p) { v[p.type] = p.value; });
+      var dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(v.weekday);
+      if (dia < 0) return null;
+      return { dia: dia, minuto: Number(v.hour) * 60 + Number(v.minute) };
+    } catch (e) { return null; }
+  }
+  function textoProxima(ahora) {
+    var SEMANA = 7 * 24 * 60;
+    var ya = ahora.dia * 1440 + ahora.minuto;
+    var mejor = null;
+    for (var i = 0; i < reuniones.length; i++) {
+      var r = reuniones[i];
+      var inicio = r.dia * 1440 + r.minuto;
+      if ((ya - inicio + SEMANA) % SEMANA <= 90) return "Ahora estamos reunidos: " + r.nombre;
+      var falta = (inicio - ya + SEMANA) % SEMANA;
+      if (!mejor || falta < mejor.falta) mejor = { r: r, falta: falta };
+    }
+    var dias = (mejor.r.dia - ahora.dia + 7) % 7;
+    var cuando = dias === 0 ? "hoy" : dias === 1 ? "mañana" : "el " + mejor.r.nombreDia;
+    return "Próxima reunión: " + cuando + " a las " + mejor.r.hora + ", " + mejor.r.nombre;
+  }
+  window.textoProxima = textoProxima;
+  function pintarProxima() {
+    var ahora = ahoraEnBahia();
+    if (ahora) document.getElementById("proxima").textContent = textoProxima(ahora);
+  }
+  pintarProxima();
+  setInterval(pintarProxima, 60000);
+
+  // Marca en el menú la sección que se está viendo
+  if ("IntersectionObserver" in window) {
+    var enlaces = {};
+    nav.querySelectorAll('a[href^="#"]:not(.boton)').forEach(function (a) { enlaces[a.getAttribute("href").slice(1)] = a; });
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        var a = enlaces[en.target.id];
+        if (!a) return;
+        if (en.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(enlaces).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) observador.observe(s);
+    });
+  }
+
+  // Ver el borrador con o sin las notas para los pastores
+  var alternar = document.getElementById("alternar-notas");
+  alternar.addEventListener("click", function () {
+    var sin = document.body.classList.toggle("sin-notas");
+    alternar.textContent = sin ? "Ver con notas" : "Ver sin notas";
+    alternar.setAttribute("aria-pressed", String(sin));
+  });
+
+  // Elección de secciones y resumen
+  var CLAVE = "pdd-borrador-secciones";
+  var casillas = Array.prototype.slice.call(document.querySelectorAll("input[data-seccion]"));
+  var mensaje = "";
+  var guardado = {};
+  try { guardado = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch (e) { guardado = {}; }
+  function pintarLista(id, items, vacio) {
+    var ul = document.getElementById(id);
+    ul.textContent = "";
+    (items.length ? items : [vacio]).forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+  function actualizar() {
+    var si = [], no = [], estado = {};
+    casillas.forEach(function (c) {
+      (c.checked ? si : no).push(c.dataset.seccion);
+      estado[c.dataset.seccion] = c.checked;
+    });
+    try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) { /* sin guardado, sigue igual */ }
+    pintarLista("lista-si", si, "Todavía no marcaron ninguna.");
+    pintarLista("lista-no", no, "Marcaron todas.");
+    mensaje = "Web de Pueblo de Dios\n\nSecciones que queremos:\n" +
+      (si.length ? si.map(function (s) { return "- " + s; }).join("\n") : "- (ninguna todavía)") +
+      "\n\nPor ahora no:\n" +
+      (no.length ? no.map(function (s) { return "- " + s; }).join("\n") : "- (ninguna)");
+    document.getElementById("enviar-wa").href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
+  }
+  casillas.forEach(function (c) {
+    if (guardado[c.dataset.seccion]) c.checked = true;
+    c.addEventListener("change", actualizar);
+  });
+  actualizar();
+
+  document.getElementById("copiar").addEventListener("click", function () {
+    var estado = document.getElementById("copiar-estado");
+    function listo() { estado.textContent = "Resumen copiado."; }
+    function fallo() { estado.textContent = "No se pudo copiar. Usá el botón de WhatsApp."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mensaje).then(listo, fallo);
+    } else { fallo(); }
+  });
+
+  // Pedido de oración: por ahora es una demostración, no envía ni guarda nada
+  document.getElementById("pedido").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("pedido-estado").textContent =
+      "Demostración: el pedido no se envió ni se guardó. Cuando esté definido quién los recibe, le llega a esa persona.";
+  });
+})();
+</script>
 
 </body>
 </html>
