@@ -278,7 +278,7 @@
   .preguntas details p { padding-bottom: 1.1rem; max-width: 60ch; }
 
   /* Quiénes somos */
-  .equipo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1.25rem; margin-top: 1.25rem; }
+  .equipo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin-top: 1.25rem; }
   .equipo li { display: grid; gap: .45rem; justify-items: start; }
   .avatar {
     width: min(100%, 8.5rem); aspect-ratio: 1; border-radius: 50%;
@@ -410,6 +410,33 @@
     .navegacion a[aria-current] { box-shadow: inset 0 -3px var(--sello); }
     .navegacion .boton { margin: 0; padding: .6rem 1.1rem; font-size: .9375rem; }
   }
+  /* ---------- Fotos de prueba ---------- */
+  .prueba {
+    position: absolute; left: .6rem; top: .6rem; z-index: 2;
+    padding: .2rem .55rem; border-radius: 999px;
+    background: rgba(15, 27, 45, .78); color: #fff;
+    font-size: .75rem; font-weight: 700; line-height: 1.3; letter-spacing: .02em;
+  }
+  body.sin-notas .prueba { display: none; }
+  .foto-real { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; background: var(--celeste); }
+  .foto-real--baja { aspect-ratio: 16 / 9; }
+  .foto-real img, .area-foto img, .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .avatar { overflow: hidden; }
+  .area-foto { position: relative; margin: 0 0 .85rem; aspect-ratio: 5 / 2; border-radius: .85rem; overflow: hidden; background: #cfdcee; }
+  .portada--foto {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(15, 27, 45, .9) 0%, rgba(15, 27, 45, .72) 45%, rgba(15, 27, 45, .94) 100%),
+      url("fotos/portada.jpg") center 30% / cover no-repeat,
+      var(--noche);
+  }
+  .portada--foto .ancho { position: relative; }
+  .prueba--portada { left: auto; right: 0; top: -.25rem; }
+  .video--foto { position: relative; padding: 0; overflow: hidden; background: var(--noche); }
+  .video--foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+  .video--foto .play, .video--foto .video-texto { position: relative; z-index: 1; }
+  .video-texto { max-width: 26ch; padding: .3rem .7rem; border-radius: .5rem; background: rgba(15, 27, 45, .7); color: #fff; }
+
   /* ---------- Barra fija del celular ---------- */
   .barra-movil {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -430,13 +457,14 @@
     .seccion { padding: 2.75rem 0; }
     .bloque { margin-top: 1.75rem; }
     .intro { margin-top: .75rem; }
-    .foto { aspect-ratio: 16 / 9; }
+    .foto, .foto-real { aspect-ratio: 16 / 9; }
+    .area-foto { aspect-ratio: 3 / 1; }
     .sello { width: 6rem; }
     .portada { padding-top: 1.5rem; }
     .portada-grilla { gap: 1rem; }
     .horarios { margin-top: 1.75rem; padding-top: 1.25rem; gap: 1rem; }
-    .equipo { grid-template-columns: repeat(4, 1fr); gap: 1rem .75rem; font-size: .9375rem; }
-    .avatar { width: 100%; }
+    .equipo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+    .equipo .avatar { width: 5.5rem; }
     .avatar--chico { width: 3.75rem; }
     .areas li { padding: 1rem 0 1.1rem; }
     .nota { margin-top: 1.75rem; padding: 1rem 1.1rem 1.1rem; font-size: .9375rem; }
@@ -502,8 +530,9 @@
 <main>
 
   <!-- PORTADA -->
-  <section class="portada oscuro" id="inicio">
+  <section class="portada portada--foto oscuro" id="inicio">
     <div class="ancho">
+      <span class="prueba prueba--portada">Foto de prueba</span>
       <div class="portada-grilla">
         <img class="sello" src="logo.webp" width="640" height="640"
              alt="Logo de la Iglesia Evangélica Bautista Pueblo de Dios, Bahía Blanca: una paloma sobre una Biblia abierta y el agua.">
@@ -548,9 +577,11 @@
         <p>Es lo primero que se ve. El cartel de arriba calcula solo cuál es la próxima reunión.</p>
         <ul>
           <li>Una frase de bienvenida de una línea.</li>
-          <li>Si quieren una foto o un video del culto de fondo, como usa Hillsong, el material. Si no, queda así.</li>
+          <li>La foto de fondo es de prueba. Puede ir una foto o un video del culto, como usa Hillsong, o quedar sin foto.</li>
           <li>Quién avisa cuando un día no hay reunión, para poner un cartel.</li>
         </ul>
+        <p>Todas las fotos de la página son de prueba, sacadas de bancos de fotos libres, para que se vea cómo queda. Después se cambian por fotos de la iglesia.</p>
+        <label class="elige"><input type="checkbox" data-seccion="Foto de fondo en la portada"> Queremos foto de fondo</label>
         <p>En el celular hay una barra fija abajo con "Soy nuevo" y "Cómo llegar", para que estén siempre a mano.</p>
         <label class="elige"><input type="checkbox" data-seccion="Barra fija en el celular"> Queremos la barra fija</label>
       </aside>
@@ -565,7 +596,7 @@
           <h2>Tu primera visita</h2>
           <p class="intro">Los domingos, media hora antes del culto, compartimos una merienda entre todos. Si venís por primera vez, es un buen momento para llegar: nos conocemos y pasamos juntos al culto.</p>
         </div>
-        <div class="foto">Foto: la merienda o la entrada un domingo</div>
+        <figure class="foto-real"><img src="fotos/merienda.jpg" width="1200" height="900" alt="Gente compartiendo una merienda alrededor de una mesa (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
       </div>
 
       <div class="tres bloque">
@@ -636,16 +667,16 @@
             <li><span class="falta">Cuarto punto.</span></li>
           </ul>
         </div>
-        <div class="foto">Foto: el templo o una foto de los comienzos</div>
+        <figure class="foto-real"><img src="fotos/templo.jpg" width="1200" height="900" alt="Interior de un templo con bancos de madera (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
       </div>
 
       <div class="bloque">
         <h3>Equipo pastoral</h3>
         <ul class="equipo">
-          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
-          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
-          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
-          <li><span class="avatar" aria-hidden="true"></span><strong><span class="falta">Nombre</span></strong><span class="falta">Rol</span></li>
+          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastor1.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastor Fulano de Tal</strong><span>Pastor principal</span></li>
+          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastora1.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastora Mengana de Tal</strong><span>Pastora principal</span></li>
+          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastor2.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastor Zutano Pérez</strong><span>Pastor de jóvenes</span></li>
+          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastora2.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastora Perengana Pérez</strong><span>Pastora de familias</span></li>
         </ul>
       </div>
 
@@ -655,7 +686,7 @@
         <ul>
           <li>La historia en 5 a 10 renglones.</li>
           <li>Lo que creen, en 4 o 5 puntos.</li>
-          <li>Quiénes van en el equipo pastoral: nombre y rol.</li>
+          <li>Quiénes van en el equipo pastoral: nombre y rol. Los de arriba son inventados y las caras, retratos hechos con IA.</li>
           <li>Si cada uno va con foto, con una ilustración o solo con el nombre.</li>
         </ul>
         <label class="elige"><input type="checkbox" data-seccion="Quiénes somos"> Queremos esta sección</label>
@@ -673,27 +704,33 @@
         <p class="subintro">Para encontrar gente de tu edad o de tu etapa de la vida.</p>
         <ul class="areas">
         <li id="amiguitos">
+          <figure class="area-foto"><img src="fotos/g-amiguitos.jpg" width="960" height="384" alt="Chicos dibujando en una clase (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <h4>Amiguitos de Jesús</h4>
           <p class="area-texto">Para chicos de hasta 12 años. Aprenden de Jesús con juegos, canciones e historias, en dos aulas según la edad. <span class="falta">Día y hora</span></p>
           <div class="dos-lideres"><p class="lider"><span class="avatar avatar--chico"><img src="fotos/fulanita.jpg" width="160" height="160" alt="" loading="lazy"></span><span><small>Aula hasta 5 años</small><strong>Fulanita de Tal</strong></span></p><p class="lider"><span class="avatar avatar--chico"><img src="fotos/menganita.jpg" width="160" height="160" alt="" loading="lazy"></span><span><small>Aula de 6 a 12</small><strong>Menganita Pérez</strong></span></p></div>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
         <li id="adolescentes">
+          <figure class="area-foto"><img src="fotos/g-adolescentes.jpg" width="960" height="384" alt="Adolescentes caminando juntos (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/pepito.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Adolescentes</h4><p class="lider-nombre"><small>Líder:</small> Pepito Fernández</p></div></div>
           <p class="area-texto">Para chicos y chicas de 13 a 17 años: un lugar para juntarse, hablar de lo que les pasa y conocer a Jesús. <span class="falta">Día y hora</span></p>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
         <li id="jovenes">
+          <figure class="area-foto"><img src="fotos/g-jovenes.jpg" width="960" height="384" alt="Jóvenes reunidos con la Biblia (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/juan.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Jóvenes</h4><p class="lider-nombre"><small>Líder:</small> Juan de los Palotes</p></div></div>
           <p class="area-texto">Para jóvenes de 18 en adelante: amistad, preguntas de verdad y fe para la vida de todos los días. <span class="falta">Día y hora</span></p>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
         <li id="hombres">
+          <figure class="area-foto"><img src="fotos/g-hombres.jpg" width="960" height="384" alt="Hombres orando juntos (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/zutano.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Hombres</h4><p class="lider-nombre"><small>Líder:</small> Zutano Gómez</p></div></div>
           <p class="area-texto">Para varones de todas las edades: charlas sinceras, algo rico para comer y amigos para la semana. <span class="falta">Día y hora</span></p>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
         <li id="mujeres">
+          <figure class="area-foto"><img src="fotos/g-mujeres.jpg" width="960" height="384" alt="Mujeres en una mesa de estudio (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/mengana.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Mujeres</h4><p class="lider-nombre"><small>Líder:</small> Mengana López</p></div></div>
           <p class="area-texto">Para mujeres de todas las edades: compartir lo que viven, orar juntas y acompañarse. <span class="falta">Día y hora</span></p>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
         <li id="matrimonios">
+          <figure class="area-foto"><img src="fotos/g-matrimonios.jpg" width="960" height="384" alt="Manos de una pareja sobre una Biblia (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/fulanos.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Matrimonios</h4><p class="lider-nombre"><small>Líderes:</small> Fulano y Mengana de Tal</p></div></div>
           <p class="area-texto">Para parejas casadas o que piensan casarse: herramientas para cuidar la pareja y la familia. <span class="falta">Día y hora</span></p>
           <p class="relacion">Va bien con el curso <a href="#curso-familia">Familia</a>.</p>
@@ -706,16 +743,19 @@
         <p class="subintro">Para los que ya vienen y quieren dar una mano.</p>
         <ul class="areas">
         <li id="adoracion">
+          <figure class="area-foto"><img src="fotos/g-adoracion.jpg" width="960" height="384" alt="Banda tocando en un culto (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/perengana.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Adoración</h4><p class="lider-nombre"><small>Líder:</small> Perengana Díaz</p></div></div>
           <p class="area-texto">Los músicos y cantantes que acompañan las canciones en cada culto. <span class="falta">Día y hora</span></p>
           <p class="relacion"><a href="https://claude.ai/artifact/1RyrByxDTsVeBDzjtNEDcq" target="_blank" rel="noopener">Ver el cancionero del domingo</a></p>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del equipo.</span></div></li>
         <li id="intercesion">
+          <figure class="area-foto"><img src="fotos/g-intercesion.jpg" width="960" height="384" alt="Grupo abrazado orando (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/perengano.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Intercesión</h4><p class="lider-nombre"><small>Líder:</small> Don Perengano</p></div></div>
           <p class="area-texto">Un grupo que se junta a orar por la gente: reciben los pedidos de oración, también los que llegan por esta web. <span class="falta">Día y hora</span></p>
           <p class="relacion"><a href="#oracion">Dejar un pedido de oración</a></p>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del equipo.</span></div></li>
         <li id="ujieres">
+          <figure class="area-foto"><img src="fotos/g-ujieres.jpg" width="960" height="384" alt="Señora sonriendo en la puerta (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/juanperez.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Ujieres</h4><p class="lider-nombre"><small>Líder:</small> Juan Pérez</p></div></div>
           <p class="area-texto">Los que te reciben en la puerta, te ayudan a encontrar lugar y responden tus dudas el día del culto. <span class="falta">Día y hora</span></p>
           <p class="relacion">Si es tu primera vez, son los primeros que vas a conocer. <a href="#soy-nuevo">Tu primera visita</a></p>
@@ -733,6 +773,7 @@
           <li>El WhatsApp de cada líder, para el botón.</li>
         </ul>
         <label class="elige"><input type="checkbox" data-seccion="Qué hacemos"> Queremos esta sección</label>
+        <label class="elige"><input type="checkbox" data-seccion="Foto por grupo"> Queremos una foto por grupo</label>
         <label class="elige"><input type="checkbox" data-seccion="Botón Quiero sumarme"> Queremos el botón "Quiero sumarme"</label>
       </aside>
     </div>
@@ -777,9 +818,11 @@
       <h2>Videos</h2>
       <p class="intro"><span class="falta">Una línea que invite a mirar antes de venir.</span></p>
       <div class="dos dos--video bloque">
-        <div class="video">
+        <div class="video video--foto">
+          <img src="fotos/video.jpg" width="1280" height="720" alt="" loading="lazy">
           <svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFD23F"/><path d="M26 20 46 32 26 44Z" fill="#0F1B2D"/></svg>
-          Video principal: la última prédica o el que elijan
+          <span class="video-texto">Video principal: la última prédica o el que elijan</span>
+          <span class="prueba">Foto de prueba</span>
         </div>
         <ol class="lista-videos">
           <li><strong><span class="falta">Título del video</span></strong><span class="falta">Fecha y de qué se trata</span></li>
@@ -905,7 +948,7 @@
           <p class="cuando">Domingos a las 19:00, con merienda desde las 18:30. Jueves a las 18:30.</p>
           <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
           <p class="ayuda">Abre Google Maps con el recorrido desde donde estés.</p>
-          <div class="foto foto--baja bloque">Foto: el frente del templo, para reconocerlo al llegar</div>
+          <figure class="foto-real foto-real--baja bloque"><img src="fotos/frente.jpg" width="1200" height="900" alt="Frente de un templo con una cruz (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
         </div>
         <iframe class="mapa" title="Mapa: Remedios de Escalada 1040, Bahía Blanca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                 src="https://www.google.com/maps?q=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina&amp;z=16&amp;output=embed"></iframe>
