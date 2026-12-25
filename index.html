@@ -451,6 +451,14 @@
   @media (prefers-reduced-motion: reduce) { .barra-movil { transition: none; } }
   @media (min-width: 52rem) { .barra-movil { display: none; } }
 
+  /* ---------- Educación: la puerta ---------- */
+  .niveles { counter-reset: nivel; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+  .niveles li { counter-increment: nivel; position: relative; padding: .8rem 0 .8rem 2.2rem; border-top: 1px solid var(--linea); font-weight: 700; line-height: 1.25; }
+  .niveles li::before { content: counter(nivel); position: absolute; left: 0; font-weight: 800; color: var(--sello-fuerte); }
+  .niveles small { display: block; font-size: .8125rem; font-weight: 600; color: var(--tinta-2); }
+  .entrar-educacion { margin-top: 1.25rem; }
+  @media (min-width: 52rem) { .niveles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; } }
+
   /* ---------- Celular ---------- */
   @media (max-width: 51.99rem) {
     body { padding-bottom: 4.5rem; }
@@ -516,7 +524,7 @@
       <ul>
         <li><a href="#quienes-somos">Quiénes somos</a></li>
         <li><a href="#que-hacemos">Qué hacemos</a></li>
-        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="educacion.html">Educación</a></li>
         <li><a href="#videos">Videos</a></li>
         <li><a href="#agenda">Agenda</a></li>
         <li><a href="#donde-estamos">Dónde estamos</a></li>
@@ -733,7 +741,7 @@
           <figure class="area-foto"><img src="fotos/g-matrimonios.jpg" width="960" height="384" alt="Manos de una pareja sobre una Biblia (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
           <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/fulanos.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Matrimonios</h4><p class="lider-nombre"><small>Líderes:</small> Fulano y Mengana de Tal</p></div></div>
           <p class="area-texto">Para parejas casadas o que piensan casarse: herramientas para cuidar la pareja y la familia. <span class="falta">Día y hora</span></p>
-          <p class="relacion">Va bien con el curso <a href="#curso-familia">Familia</a>.</p>
+          <p class="relacion">Va bien con el curso <a href="educacion.html#curso-familia">Familia</a>.</p>
           <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
         </ul>
       </div>
@@ -779,35 +787,31 @@
     </div>
   </section>
 
-  <!-- CURSOS -->
-  <section class="seccion seccion--blanca" id="cursos">
+  <!-- EDUCACIÓN: la puerta. Los cursos están en educacion.html -->
+  <section class="seccion seccion--blanca" id="educacion">
     <div class="ancho">
-      <h2>Cursos</h2>
-      <p class="intro">La Escuela de Vida es nuestra serie de cursos para crecer en la fe y en la vida de todos los días. Empezá por <a href="#curso-primeros-pasos">Primeros pasos</a> y después elegí el que te sirva.</p>
-      <p class="desliza" aria-hidden="true">Deslizá para ver los 6 cursos →</p>
-      <ul class="cursos bloque">
-        <li id="curso-primeros-pasos"><p class="serie">Escuela de Vida</p><h3>Primeros pasos</h3><p>Para quien recién llega o quiere empezar de cero: quién es Jesús, qué es la iglesia y cómo leer la Biblia.</p><p class="meta">6 encuentros · Empieza en marzo</p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero anotarme</button><span class="aclara">Le llega por WhatsApp a quien da el curso.</span></div></li>
-        <li id="curso-familia"><p class="serie">Escuela de Vida</p><h3>Familia</h3><p>Criar, acompañar y cuidarse en casa. Para madres, padres, abuelos y cualquiera que quiera.</p><p class="meta">8 encuentros · Empieza en abril</p><p class="relacion">Si están en pareja, miren también el grupo de <a href="#matrimonios">Matrimonios</a>.</p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero anotarme</button><span class="aclara">Le llega por WhatsApp a quien da el curso.</span></div></li>
-        <li id="curso-economia"><p class="serie">Escuela de Vida</p><h3>Economía</h3><p>Ordenar la plata de la casa sin culpa: presupuesto, deudas, ahorro y generosidad.</p><p class="meta">5 encuentros · Empieza en mayo</p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero anotarme</button><span class="aclara">Le llega por WhatsApp a quien da el curso.</span></div></li>
-        <li id="curso-liderazgo"><p class="serie">Escuela de Vida</p><h3>Liderazgo</h3><p>Para los que ya sirven o quieren coordinar un grupo o un equipo de la iglesia.</p><p class="meta">8 encuentros · Empieza en junio</p><p class="relacion">Pensado para los <a href="#equipos">equipos de servicio</a> y los líderes de grupo.</p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero anotarme</button><span class="aclara">Le llega por WhatsApp a quien da el curso.</span></div></li>
-        <li id="curso-adoracion"><p class="serie">Escuela de Vida</p><h3>Adoración</h3><p>Qué es adorar, más allá de la música. Para músicos, cantantes y cualquiera que quiera entenderlo.</p><p class="meta">6 encuentros · Empieza en agosto</p><p class="relacion">Abierto a todos, y muy útil para el equipo de <a href="#adoracion">Adoración</a>.</p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero anotarme</button><span class="aclara">Le llega por WhatsApp a quien da el curso.</span></div></li>
-        <li id="curso-biblia"><p class="serie">Escuela de Vida</p><h3>La Biblia de punta a punta</h3><p>Un recorrido por toda la Biblia para entender cómo se conecta cada parte con Jesús.</p><p class="meta">10 encuentros · Empieza en septiembre</p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero anotarme</button><span class="aclara">Le llega por WhatsApp a quien da el curso.</span></div></li>
-      </ul>
+      <h2>Educación</h2>
+      <p class="intro">Lo que aprendemos en la iglesia, abierto para el que quiera. No se vende nada ni hay que registrarse.</p>
+      <ol class="niveles bloque">
+        <li><a href="educacion.html#curso-discipulado">Discipulado</a></li>
+        <li><a href="educacion.html#curso-familia">Familia</a></li>
+        <li><a href="educacion.html#curso-liderazgo">Liderazgo</a></li>
+        <li>Finanzas del reino <small>Próximamente</small></li>
+        <li>Historia de la iglesia <small>Próximamente</small></li>
+        <li>Teología <small>Próximamente</small></li>
+      </ol>
+      <a class="boton entrar-educacion" href="educacion.html">Entrar a Educación</a>
 
       <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Cursos</p>
-        <p>Los cursos están inventados, de ejemplo, para mostrar cómo se vería la Escuela de Vida en la web. El botón "Quiero anotarme" todavía no hace nada.</p>
+        <p class="nota-titulo">Nota para los pastores: Educación</p>
+        <p>Es un lugar aparte, con otro estilo a propósito, para que se note que se entró a los cursos. Se hace paso a paso y los manuales están adentro.</p>
         <ul>
-          <li>Los cursos reales: nombre, para quién es, cuántos encuentros y cuándo empieza.</li>
-          <li>Quién da cada curso y su WhatsApp, para el botón.</li>
+          <li>Si el orden de los niveles es el correcto.</li>
+          <li>Revisar los textos antes de abrir la web a todos.</li>
+          <li>Hay tres partes de Familia en "Próximamente" que necesitan su decisión.</li>
+          <li>Por dónde quieren que les avisen cuando alguien quiere hacer un curso.</li>
         </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Cursos"> Queremos esta sección</label>
+        <label class="elige"><input type="checkbox" data-seccion="Educación"> Queremos esta sección</label>
       </aside>
     </div>
   </section>
@@ -1006,7 +1010,7 @@
         </div>
         <div>
           <h3>Por ahora no</h3>
-          <ul id="lista-no"><li>Tu primera visita</li><li>Quiénes somos</li><li>Qué hacemos</li><li>Cursos</li><li>Videos</li><li>Agenda</li><li>Pedido de oración</li><li>Ofrendas</li></ul>
+          <ul id="lista-no"><li>Tu primera visita</li><li>Quiénes somos</li><li>Qué hacemos</li><li>Educación</li><li>Videos</li><li>Agenda</li><li>Pedido de oración</li><li>Ofrendas</li></ul>
         </div>
       </div>
       <div class="pastores-acciones">
