@@ -14,5 +14,15 @@ window.FILTROS = {
       { v: "60-80", t: "60 a 80" }
     ],
     general: { v: "", t: "General", boton: "Prefiero no decirlo" }
+  },
+  teologia: {
+    pregunta: "¿Qué edad tenés?",
+    titulo: "Un manual para cada edad",
+    cambiar: "Cambiar la edad",
+    opciones: [
+      { v: "hasta-30", t: "Hasta 30" },
+      { v: "31-50", t: "31 a 50" },
+      { v: "mas-50", t: "Más de 50" }
+    ]
   }
 };

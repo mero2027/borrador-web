@@ -54,13 +54,14 @@
     { id: "liderazgo", n: "Liderazgo", manual: "Preparado para servir", dato: "8 clases de una hora", listo: 1 },
     { id: "finanzas", n: "Finanzas del reino" },
     { id: "historia", n: "Historia de la iglesia" },
-    { id: "teologia", n: "Teología", dato: "3 niveles" }
+    { id: "teologia", n: "Teología 1", manual: "Creo en Jesús. ¿Y ahora?", dato: "7 clases de una hora. Teología 2 y 3, próximamente", listo: 1 }
   ];
   function info(id) { return CURSOS.filter(function (c) { return c.id === id; })[0]; }
   var DATOS = {}, espera = {};
   window.CURSO = function (c) { DATOS[c.id + (c.version ? "-" + c.version : "")] = c; };
   function cargar(id, listo) {
     var suyo = elegido(id); if (suyo && suyo.v) id += "-" + suyo.v;   // el curso escrito para esa opción
+    else if (!suyo && filtro(id) && !filtro(id).general) id += "-" + filtro(id).opciones[0].v;   // todavía no eligió y no hay manual general: se abre para poder preguntar
     if (DATOS[id]) return listo(DATOS[id]);
     if (espera[id]) return espera[id].push(listo);
     espera[id] = [listo];
@@ -128,7 +129,7 @@
     aula.className = "c-" + c.id;
     aula.innerHTML = '<section class="curso-cabeza"><div class="ancho curso-cabeza-grilla"><div><p class="volver"><a href="#educacion">Volver a Educación</a></p><h1 tabindex="-1">' + c.n + '</h1><h2 class="filtro-t" id="filtro-t">' + f.pregunta + '</h2><div class="filtro" role="group" aria-labelledby="filtro-t">' +
       f.opciones.map(function (m) { return boton(m, m.t); }).join("") + "</div>" + (f.general ? boton(f.general, f.general.boton, 1) : "") + '<p class="filtro-nota">Queda guardado solo en este aparato.</p></div>' + tapa(c.id) + "</div></section>";
-    aula.querySelectorAll("[data-filtro]").forEach(function (b) { b.addEventListener("click", function () { M.f[c.id] = b.dataset.filtro; guardar(); mostrar(true); }); });
+    aula.querySelectorAll("[data-filtro]").forEach(function (b) { b.addEventListener("click", function () { M.f[c.id] = b.dataset.filtro; guardar(); if (/^#curso-[a-z]+-/.test(location.hash)) history.replaceState(null, "", "#curso-" + c.id); mostrar(true); }); });
   }
   function verCurso(c) {
     if (filtro(c.id) && !elegido(c.id)) return preguntar(c);
@@ -350,10 +351,12 @@
     if (e.target.closest("[data-ver]")) { var d = e.target.closest(".con-huecos"); $(".resultado", d).textContent = JSON.parse(d.dataset.clave).map(function (w) { return w.replace(/[.,;:”“"]+/g, ""); }).join(", "); }
   });
 
-  // ---------- Direcciones: #curso-familia, #familia-l1-p2, #familia-l1-fin ----------
+  // ---------- Direcciones: #curso-familia, #familia-l1-p2, #familia-l1-fin. Con la edad ya elegida: #curso-teologia-hasta-30 ----------
   var TITULO = document.title;
   function mostrar(foco) {
-    var h = location.hash.slice(1), m = /^curso-([a-z]+)$/.exec(h) || /^([a-z]+)-(l\d+)-([a-z0-9]+)$/.exec(h) || /^([a-z]+)-(guia|hizo)$/.exec(h) || /^([a-z]+)-(manual)-([a-z0-9-]+)$/.exec(h), i = m && info(m[1]);
+    var h = location.hash.slice(1), d = /^curso-([a-z]+)-([a-z0-9-]+)$/.exec(h);
+    if (d && versiones(d[1]).some(function (z) { return (z.v || "general") === d[2]; })) { M.f[d[1]] = d[2]; guardar(); h = "curso-" + d[1]; }
+    var m = /^curso-([a-z]+)$/.exec(h) || /^([a-z]+)-(l\d+)-([a-z0-9]+)$/.exec(h) || /^([a-z]+)-(guia|hizo)$/.exec(h) || /^([a-z]+)-(manual)-([a-z0-9-]+)$/.exec(h), i = m && info(m[1]);
     if (!i || !i.listo) {
       if (cierraLector) cierraLector();
       if (!aula.hidden) { aula.hidden = true; aula.innerHTML = ""; main.hidden = false; document.body.classList.remove("en-aula"); document.title = TITULO; pintarCatalogo(); var e = h && document.getElementById(h); if (e) e.scrollIntoView(); else scrollTo(0, 0); }
