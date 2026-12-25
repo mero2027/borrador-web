@@ -457,6 +457,9 @@
   .niveles li::before { content: counter(nivel); position: absolute; left: 0; font-weight: 800; color: var(--sello-fuerte); }
   .niveles small { display: block; font-size: .8125rem; font-weight: 600; color: var(--tinta-2); }
   .entrar-educacion { margin-top: 1.25rem; }
+  .proximamente { display: inline-block; margin-top: 1.25rem; padding: .45rem 1.1rem; border-radius: 2rem; background: var(--sol); color: var(--noche); font-weight: 800; }
+  .fecha b { font-size: 1.25rem; }
+  .area-texto:first-of-type { margin-top: .4rem; }
   @media (min-width: 52rem) { .niveles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; } }
 
   /* ---------- Celular ---------- */
@@ -503,16 +506,6 @@
 </head>
 <body>
 
-<div class="aviso">
-  <div class="ancho aviso-fila">
-    <p class="aviso-texto">Borrador para elegir. Lo celeste con rayas todavía no tiene contenido. Los recuadros amarillos son notas para los pastores.</p>
-    <div class="aviso-acciones">
-      <button class="mini" type="button" id="alternar-notas" aria-pressed="false">Ver sin notas</button>
-      <a class="mini aviso-texto" href="#elegir">Ir al resumen</a>
-    </div>
-  </div>
-</div>
-
 <header class="cabecera">
   <div class="ancho cabecera-fila">
     <a class="marca" href="#inicio">
@@ -540,7 +533,6 @@
   <!-- PORTADA -->
   <section class="portada portada--foto oscuro" id="inicio">
     <div class="ancho">
-      <span class="prueba prueba--portada">Foto de prueba</span>
       <div class="portada-grilla">
         <img class="sello" src="logo.webp" width="640" height="640"
              alt="Logo de la Iglesia Evangélica Bautista Pueblo de Dios, Bahía Blanca: una paloma sobre una Biblia abierta y el agua.">
@@ -548,7 +540,7 @@
           <p class="proxima" id="proxima">Domingos 19:00 y jueves 18:30</p>
           <h1><span class="solo-lectores">Iglesia </span>Pueblo de Dios</h1>
           <p class="ciudad">Bahía Blanca</p>
-          <p class="bienvenida"><span class="falta">Frase de bienvenida de la iglesia, en una línea.</span></p>
+          <p class="bienvenida">Dios es Padre, y en su casa hay lugar para vos.</p>
           <div class="acciones">
             <a class="boton boton--sol" href="#soy-nuevo">Soy nuevo</a>
             <a class="boton boton--linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
@@ -578,24 +570,6 @@
     </svg>
   </section>
 
-  <div class="tira-nota">
-    <div class="ancho">
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: la portada</p>
-        <p>Es lo primero que se ve. El cartel de arriba calcula solo cuál es la próxima reunión.</p>
-        <ul>
-          <li>Una frase de bienvenida de una línea.</li>
-          <li>La foto de fondo es de prueba. Puede ir una foto o un video del culto, como usa Hillsong, o quedar sin foto.</li>
-          <li>Quién avisa cuando un día no hay reunión, para poner un cartel.</li>
-        </ul>
-        <p>Todas las fotos de la página son de prueba, sacadas de bancos de fotos libres, para que se vea cómo queda. Después se cambian por fotos de la iglesia.</p>
-        <label class="elige"><input type="checkbox" data-seccion="Foto de fondo en la portada"> Queremos foto de fondo</label>
-        <p>En el celular hay una barra fija abajo con "Soy nuevo" y "Cómo llegar", para que estén siempre a mano.</p>
-        <label class="elige"><input type="checkbox" data-seccion="Barra fija en el celular"> Queremos la barra fija</label>
-      </aside>
-    </div>
-  </div>
-
   <!-- SOY NUEVO -->
   <section class="seccion" id="soy-nuevo">
     <div class="ancho">
@@ -604,13 +578,13 @@
           <h2>Tu primera visita</h2>
           <p class="intro">Los domingos, media hora antes del culto, compartimos una merienda entre todos. Si venís por primera vez, es un buen momento para llegar: nos conocemos y pasamos juntos al culto.</p>
         </div>
-        <figure class="foto-real"><img src="fotos/merienda.jpg" width="1200" height="900" alt="Gente compartiendo una merienda alrededor de una mesa (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
+        <figure class="foto-real"><img src="fotos/merienda.jpg" width="1200" height="900" alt="Gente compartiendo una merienda alrededor de una mesa" loading="lazy"></figure>
       </div>
 
       <div class="tres bloque">
         <div>
-          <h3>Cuánto dura</h3>
-          <p><span class="falta">Cuánto dura el culto y cómo es, en dos renglones.</span></p>
+          <h3>Cómo es el culto</h3>
+          <p>Cantamos, oramos y escuchamos una enseñanza de la Biblia. Si es tu primera vez, podés sentarte y mirar.</p>
         </div>
         <div>
           <h3>Si venís con chicos</h3>
@@ -618,7 +592,7 @@
         </div>
         <div>
           <h3>Cómo llegar</h3>
-          <p><span class="falta">Dónde estacionar y qué colectivos pasan cerca.</span></p>
+          <p>Estamos en Remedios de Escalada 1040. <a href="#donde-estamos">Mirá el mapa</a> y te marca el camino desde donde estés.</p>
         </div>
       </div>
 
@@ -627,35 +601,23 @@
         <div class="preguntas">
           <details>
             <summary>¿Tengo que avisar antes de ir?</summary>
-            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+            <p>No hace falta. Vení directo. Los domingos a las 18:30 ya estamos, con la merienda.</p>
           </details>
           <details>
             <summary>¿Cómo tengo que ir vestido?</summary>
-            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+            <p>Como estés cómodo. No hay que venir vestido de ninguna manera especial.</p>
           </details>
           <details>
             <summary>¿Puedo ir si no soy de ninguna iglesia?</summary>
-            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+            <p>Sí. No hace falta saber de la Biblia ni venir de ninguna iglesia. Y si venís de otra, también hay lugar para vos.</p>
           </details>
           <details>
             <summary>¿Me van a pedir algo?</summary>
-            <p><span class="falta">Respuesta corta de los pastores.</span></p>
+            <p>No. No tenés que poner plata, ni anotarte, ni prometer nada.</p>
           </details>
         </div>
       </div>
 
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Tu primera visita</p>
-        <p>Es la sección para quien nunca vino. Las iglesias grandes la ponen primera.</p>
-        <ul>
-          <li>Cuánto dura el culto.</li>
-          <li>Qué hay para los chicos.</li>
-          <li>Dónde se estaciona y qué colectivos pasan.</li>
-          <li>Las preguntas que les hacen siempre, con su respuesta.</li>
-          <li>Una foto de la merienda o de la entrada.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Tu primera visita"> Queremos esta sección</label>
-      </aside>
     </div>
   </section>
 
@@ -666,39 +628,18 @@
       <div class="dos bloque">
         <div class="texto">
           <h3>Nuestra historia</h3>
-          <p><span class="falta">La historia de la iglesia en pocos renglones: cuándo empezó y los momentos importantes.</span></p>
+          <p>Somos una iglesia bautista de Bahía Blanca, de gente de trabajo. En noviembre de 2026 volvimos a empezar, con personas que venimos de distintas iglesias. Cada uno trae su historia, y la que viene la hacemos entre todos.</p>
+        </div>
+        <div class="texto">
           <h3>En qué creemos</h3>
           <ul class="puntos">
-            <li><span class="falta">Primer punto de lo que creemos.</span></li>
-            <li><span class="falta">Segundo punto.</span></li>
-            <li><span class="falta">Tercer punto.</span></li>
-            <li><span class="falta">Cuarto punto.</span></li>
+            <li>Dios es Padre, y quiere que lo conozcas.</li>
+            <li>Jesús nos salva por gracia. No se gana ni se compra.</li>
+            <li>El Espíritu Santo nos cambia por dentro y nos da fuerza para servir.</li>
+            <li>La Biblia es nuestra guía, y cualquiera la puede leer.</li>
           </ul>
         </div>
-        <figure class="foto-real"><img src="fotos/templo.jpg" width="1200" height="900" alt="Interior de un templo con bancos de madera (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
       </div>
-
-      <div class="bloque">
-        <h3>Equipo pastoral</h3>
-        <ul class="equipo">
-          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastor1.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastor Fulano de Tal</strong><span>Pastor principal</span></li>
-          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastora1.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastora Mengana de Tal</strong><span>Pastora principal</span></li>
-          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastor2.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastor Zutano Pérez</strong><span>Pastor de jóvenes</span></li>
-          <li><span class="avatar" aria-hidden="true"><img src="fotos/pastora2.jpg" width="320" height="320" alt="" loading="lazy"></span><strong>Pastora Perengana Pérez</strong><span>Pastora de familias</span></li>
-        </ul>
-      </div>
-
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Quiénes somos</p>
-        <p>Cuenta de dónde viene la iglesia, qué cree y quién la conduce.</p>
-        <ul>
-          <li>La historia en 5 a 10 renglones.</li>
-          <li>Lo que creen, en 4 o 5 puntos.</li>
-          <li>Quiénes van en el equipo pastoral: nombre y rol. Los de arriba son inventados y las caras, retratos hechos con IA.</li>
-          <li>Si cada uno va con foto, con una ilustración o solo con el nombre.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Quiénes somos"> Queremos esta sección</label>
-      </aside>
     </div>
   </section>
 
@@ -706,43 +647,42 @@
   <section class="seccion seccion--celeste" id="que-hacemos">
     <div class="ancho">
       <h2>Qué hacemos</h2>
-      <p class="intro"><span class="falta">Una o dos líneas que presenten la vida de la iglesia durante la semana.</span></p>
+      <p class="intro">Los domingos y los jueves nos juntamos todos. Además, cada uno tiene su grupo, y todos tenemos algo para dar.</p>
       <div class="bloque" id="grupos">
         <h3 class="subtitulo">Grupos para vos</h3>
         <p class="subintro">Para encontrar gente de tu edad o de tu etapa de la vida.</p>
         <ul class="areas">
         <li id="amiguitos">
-          <figure class="area-foto"><img src="fotos/g-amiguitos.jpg" width="960" height="384" alt="Chicos dibujando en una clase (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
+          <figure class="area-foto"><img src="fotos/g-amiguitos.jpg" width="960" height="384" alt="Chicos dibujando en una clase" loading="lazy"></figure>
           <h4>Amiguitos de Jesús</h4>
-          <p class="area-texto">Para chicos de hasta 12 años. Aprenden de Jesús con juegos, canciones e historias, en dos aulas según la edad. <span class="falta">Día y hora</span></p>
-          <div class="dos-lideres"><p class="lider"><span class="avatar avatar--chico"><img src="fotos/fulanita.jpg" width="160" height="160" alt="" loading="lazy"></span><span><small>Aula hasta 5 años</small><strong>Fulanita de Tal</strong></span></p><p class="lider"><span class="avatar avatar--chico"><img src="fotos/menganita.jpg" width="160" height="160" alt="" loading="lazy"></span><span><small>Aula de 6 a 12</small><strong>Menganita Pérez</strong></span></p></div>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
+          <p class="area-texto">Para chicos de hasta 12 años. Aprenden de Jesús con juegos, canciones e historias, en dos aulas según la edad.</p>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="adolescentes">
-          <figure class="area-foto"><img src="fotos/g-adolescentes.jpg" width="960" height="384" alt="Adolescentes caminando juntos (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/pepito.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Adolescentes</h4><p class="lider-nombre"><small>Líder:</small> Pepito Fernández</p></div></div>
-          <p class="area-texto">Para chicos y chicas de 13 a 17 años: un lugar para juntarse, hablar de lo que les pasa y conocer a Jesús. <span class="falta">Día y hora</span></p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
+          <figure class="area-foto"><img src="fotos/g-adolescentes.jpg" width="960" height="384" alt="Adolescentes caminando juntos" loading="lazy"></figure>
+          <h4>Adolescentes</h4>
+          <p class="area-texto">Para chicos y chicas de 13 a 17 años: un lugar para juntarse, hablar de lo que les pasa y conocer a Jesús.</p>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="jovenes">
-          <figure class="area-foto"><img src="fotos/g-jovenes.jpg" width="960" height="384" alt="Jóvenes reunidos con la Biblia (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/juan.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Jóvenes</h4><p class="lider-nombre"><small>Líder:</small> Juan de los Palotes</p></div></div>
-          <p class="area-texto">Para jóvenes de 18 en adelante: amistad, preguntas de verdad y fe para la vida de todos los días. <span class="falta">Día y hora</span></p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
+          <figure class="area-foto"><img src="fotos/g-jovenes.jpg" width="960" height="384" alt="Jóvenes reunidos con la Biblia" loading="lazy"></figure>
+          <h4>Jóvenes</h4>
+          <p class="area-texto">Para jóvenes de 18 en adelante: amistad, preguntas de verdad y fe para la vida de todos los días.</p>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="hombres">
-          <figure class="area-foto"><img src="fotos/g-hombres.jpg" width="960" height="384" alt="Hombres orando juntos (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/zutano.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Hombres</h4><p class="lider-nombre"><small>Líder:</small> Zutano Gómez</p></div></div>
-          <p class="area-texto">Para varones de todas las edades: charlas sinceras, algo rico para comer y amigos para la semana. <span class="falta">Día y hora</span></p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
+          <figure class="area-foto"><img src="fotos/g-hombres.jpg" width="960" height="384" alt="Hombres orando juntos" loading="lazy"></figure>
+          <h4>Hombres</h4>
+          <p class="area-texto">Para varones de todas las edades: charlas sinceras, algo rico para comer y amigos para la semana.</p>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="mujeres">
-          <figure class="area-foto"><img src="fotos/g-mujeres.jpg" width="960" height="384" alt="Mujeres en una mesa de estudio (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/mengana.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Mujeres</h4><p class="lider-nombre"><small>Líder:</small> Mengana López</p></div></div>
-          <p class="area-texto">Para mujeres de todas las edades: compartir lo que viven, orar juntas y acompañarse. <span class="falta">Día y hora</span></p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
+          <figure class="area-foto"><img src="fotos/g-mujeres.jpg" width="960" height="384" alt="Mujeres en una mesa de estudio" loading="lazy"></figure>
+          <h4>Mujeres</h4>
+          <p class="area-texto">Para mujeres de todas las edades: compartir lo que viven, orar juntas y acompañarse.</p>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="matrimonios">
-          <figure class="area-foto"><img src="fotos/g-matrimonios.jpg" width="960" height="384" alt="Manos de una pareja sobre una Biblia (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/fulanos.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Matrimonios</h4><p class="lider-nombre"><small>Líderes:</small> Fulano y Mengana de Tal</p></div></div>
-          <p class="area-texto">Para parejas casadas o que piensan casarse: herramientas para cuidar la pareja y la familia. <span class="falta">Día y hora</span></p>
+          <figure class="area-foto"><img src="fotos/g-matrimonios.jpg" width="960" height="384" alt="Manos de una pareja sobre una Biblia" loading="lazy"></figure>
+          <h4>Matrimonios</h4>
+          <p class="area-texto">Para parejas casadas o que piensan casarse: herramientas para cuidar la pareja y la familia.</p>
           <p class="relacion">Va bien con el curso <a href="educacion.html#curso-familia">Familia</a>.</p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del grupo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         </ul>
       </div>
 
@@ -751,39 +691,26 @@
         <p class="subintro">Para los que ya vienen y quieren dar una mano.</p>
         <ul class="areas">
         <li id="adoracion">
-          <figure class="area-foto"><img src="fotos/g-adoracion.jpg" width="960" height="384" alt="Banda tocando en un culto (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/perengana.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Adoración</h4><p class="lider-nombre"><small>Líder:</small> Perengana Díaz</p></div></div>
-          <p class="area-texto">Los músicos y cantantes que acompañan las canciones en cada culto. <span class="falta">Día y hora</span></p>
+          <figure class="area-foto"><img src="fotos/g-adoracion.jpg" width="960" height="384" alt="Banda tocando en un culto" loading="lazy"></figure>
+          <h4>Adoración</h4>
+          <p class="area-texto">Los músicos y cantantes que acompañan las canciones en cada culto.</p>
           <p class="relacion"><a href="https://claude.ai/artifact/1RyrByxDTsVeBDzjtNEDcq" target="_blank" rel="noopener">Ver el cancionero del domingo</a></p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del equipo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
         <li id="intercesion">
-          <figure class="area-foto"><img src="fotos/g-intercesion.jpg" width="960" height="384" alt="Grupo abrazado orando (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/perengano.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Intercesión</h4><p class="lider-nombre"><small>Líder:</small> Don Perengano</p></div></div>
-          <p class="area-texto">Un grupo que se junta a orar por la gente: reciben los pedidos de oración, también los que llegan por esta web. <span class="falta">Día y hora</span></p>
-          <p class="relacion"><a href="#oracion">Dejar un pedido de oración</a></p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del equipo.</span></div></li>
+          <figure class="area-foto"><img src="fotos/g-intercesion.jpg" width="960" height="384" alt="Grupo abrazado orando" loading="lazy"></figure>
+          <h4>Intercesión</h4>
+          <p class="area-texto">Un grupo que se junta a orar por la gente y por lo que está pasando cada uno.</p>
+          <p class="relacion"><a href="#oracion">Quiero que oren por mí</a></p>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
         <li id="ujieres">
-          <figure class="area-foto"><img src="fotos/g-ujieres.jpg" width="960" height="384" alt="Señora sonriendo en la puerta (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
-          <div class="area-cabeza"><span class="avatar avatar--chico"><img src="fotos/juanperez.jpg" width="160" height="160" alt="" loading="lazy"></span><div><h4>Ujieres</h4><p class="lider-nombre"><small>Líder:</small> Juan Pérez</p></div></div>
-          <p class="area-texto">Los que te reciben en la puerta, te ayudan a encontrar lugar y responden tus dudas el día del culto. <span class="falta">Día y hora</span></p>
+          <figure class="area-foto"><img src="fotos/g-ujieres.jpg" width="960" height="384" alt="Señora sonriendo en la puerta" loading="lazy"></figure>
+          <h4>Ujieres</h4>
+          <p class="area-texto">Los que te reciben en la puerta, te ayudan a encontrar lugar y responden tus dudas el día del culto.</p>
           <p class="relacion">Si es tu primera vez, son los primeros que vas a conocer. <a href="#soy-nuevo">Tu primera visita</a></p>
-          <div class="sumarme"><button class="boton boton--chico" type="button">Quiero sumarme</button><span class="aclara">Le llega por WhatsApp al líder del equipo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
         </ul>
       </div>
 
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Qué hacemos</p>
-        <p>Las áreas son las que tiene hoy la iglesia, separadas en grupos (para sumarse) y equipos (para servir). Los nombres están inventados a propósito y las fotos son retratos hechos con inteligencia artificial, de dominio público: no son personas reales.</p>
-        <p>El botón "Quiero sumarme" todavía no hace nada. Cuando esté, le manda un WhatsApp al líder de ese grupo.</p>
-        <ul>
-          <li>El nombre real del líder de cada área, y si va con foto.</li>
-          <li>Día y hora de cada grupo y equipo.</li>
-          <li>El WhatsApp de cada líder, para el botón.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Qué hacemos"> Queremos esta sección</label>
-        <label class="elige"><input type="checkbox" data-seccion="Foto por grupo"> Queremos una foto por grupo</label>
-        <label class="elige"><input type="checkbox" data-seccion="Botón Quiero sumarme"> Queremos el botón "Quiero sumarme"</label>
-      </aside>
     </div>
   </section>
 
@@ -802,17 +729,6 @@
       </ol>
       <a class="boton entrar-educacion" href="educacion.html">Entrar a Educación</a>
 
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Educación</p>
-        <p>Es un lugar aparte, con otro estilo a propósito, para que se note que se entró a los cursos. Se hace paso a paso y los manuales están adentro.</p>
-        <ul>
-          <li>Si el orden de los niveles es el correcto.</li>
-          <li>Revisar los textos antes de abrir la web a todos.</li>
-          <li>Hay tres partes de Familia en "Próximamente" que necesitan su decisión.</li>
-          <li>Por dónde quieren que les avisen cuando alguien quiere hacer un curso.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Educación"> Queremos esta sección</label>
-      </aside>
     </div>
   </section>
 
@@ -820,31 +736,8 @@
   <section class="seccion seccion--noche oscuro" id="videos">
     <div class="ancho">
       <h2>Videos</h2>
-      <p class="intro"><span class="falta">Una línea que invite a mirar antes de venir.</span></p>
-      <div class="dos dos--video bloque">
-        <div class="video video--foto">
-          <img src="fotos/video.jpg" width="1280" height="720" alt="" loading="lazy">
-          <svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFD23F"/><path d="M26 20 46 32 26 44Z" fill="#0F1B2D"/></svg>
-          <span class="video-texto">Video principal: la última prédica o el que elijan</span>
-          <span class="prueba">Foto de prueba</span>
-        </div>
-        <ol class="lista-videos">
-          <li><strong><span class="falta">Título del video</span></strong><span class="falta">Fecha y de qué se trata</span></li>
-          <li><strong><span class="falta">Título del video</span></strong><span class="falta">Fecha y de qué se trata</span></li>
-          <li><strong><span class="falta">Título del video</span></strong><span class="falta">Fecha y de qué se trata</span></li>
-        </ol>
-      </div>
-
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Videos</p>
-        <p>Deja conocer a la iglesia antes de pisarla: prédicas, recortes del culto o lo que quieran mostrar. Con un canal de YouTube, el último video aparece acá solo, sin tocar la web.</p>
-        <ul>
-          <li>Un canal de YouTube de la iglesia, o los links de los videos.</li>
-          <li>Quién sube los videos.</li>
-          <li>Si se publica el culto entero, solo la prédica o recortes.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Videos"> Queremos esta sección</label>
-      </aside>
+      <p class="intro">Acá vas a poder ver un pedacito de lo que vivimos, antes de venir.</p>
+      <p class="proximamente">Próximamente</p>
     </div>
   </section>
 
@@ -852,31 +745,21 @@
   <section class="seccion" id="agenda">
     <div class="ancho">
       <h2>Agenda</h2>
-      <p class="intro"><span class="falta">Lo que viene: reuniones especiales, bautismos, encuentros.</span></p>
+      <p class="intro">Todas las semanas, en Remedios de Escalada 1040.</p>
       <ul class="eventos bloque">
         <li>
-          <span class="fecha"><b>00</b>mes</span>
-          <div class="evento-datos"><strong><span class="falta">Nombre del evento</span></strong><span class="falta">Hora y lugar</span></div>
+          <span class="fecha">domingo<b>18:30</b></span>
+          <div class="evento-datos"><strong>Merienda</strong><span>Media hora para conocernos antes del culto.</span></div>
         </li>
         <li>
-          <span class="fecha"><b>00</b>mes</span>
-          <div class="evento-datos"><strong><span class="falta">Nombre del evento</span></strong><span class="falta">Hora y lugar</span></div>
+          <span class="fecha">domingo<b>19:00</b></span>
+          <div class="evento-datos"><strong>Culto general</strong><span>Para todas las edades.</span></div>
         </li>
         <li>
-          <span class="fecha"><b>00</b>mes</span>
-          <div class="evento-datos"><strong><span class="falta">Nombre del evento</span></strong><span class="falta">Hora y lugar</span></div>
+          <span class="fecha">jueves<b>18:30</b></span>
+          <div class="evento-datos"><strong>Culto de adoración</strong><span>Un rato para cantar y orar juntos.</span></div>
         </li>
       </ul>
-
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Agenda</p>
-        <p>Sirve solo si alguien la mantiene al día. Se puede conectar a un calendario de Google y cargar los eventos desde el celular.</p>
-        <ul>
-          <li>Los próximos eventos: nombre, día, hora y lugar.</li>
-          <li>Quién carga las novedades.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Agenda"> Queremos esta sección</label>
-      </aside>
     </div>
   </section>
 
@@ -886,7 +769,7 @@
       <div class="dos">
         <div>
           <h2>¿Querés que oremos por vos?</h2>
-          <p class="intro"><span class="falta">Un mensaje corto de los pastores para quien escribe.</span></p>
+          <p class="intro">No hace falta que sepas orar ni que vengas a la iglesia. Decilo con tus palabras. Dios es Padre, y le importa lo que te pasa.</p>
         </div>
         <form class="pedido" id="pedido" novalidate>
           <label class="campo">Tu nombre (si querés)
@@ -901,15 +784,6 @@
         </form>
       </div>
 
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Pedido de oración</p>
-        <p>Hoy es una demostración: no envía ni guarda nada. Cuando esté definido, el pedido le llega a la persona que ustedes elijan.</p>
-        <ul>
-          <li>Quién recibe los pedidos y quién responde.</li>
-          <li>Por dónde llegan: WhatsApp o mail.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Pedido de oración"> Queremos esta sección</label>
-      </aside>
     </div>
   </section>
 
@@ -917,28 +791,8 @@
   <section class="seccion seccion--blanca" id="ofrendas">
     <div class="ancho">
       <h2>Ofrendas</h2>
-      <p class="intro"><span class="falta">Un texto corto que explique para qué se usan.</span></p>
-      <dl class="ficha bloque">
-        <div>
-          <dt>Alias</dt>
-          <dd><span class="falta">Alias de la cuenta de la iglesia</span></dd>
-        </div>
-        <div>
-          <dt>Titular</dt>
-          <dd><span class="falta">A nombre de quién está la cuenta</span></dd>
-        </div>
-      </dl>
-
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Ofrendas</p>
-        <p>Es opcional. Las iglesias grandes la tienen a la vista; ustedes deciden si va y con qué palabras.</p>
-        <ul>
-          <li>Si quieren que esté.</li>
-          <li>El alias y el titular de la cuenta.</li>
-          <li>El texto que la acompaña.</li>
-        </ul>
-        <label class="elige"><input type="checkbox" data-seccion="Ofrendas"> Queremos esta sección</label>
-      </aside>
+      <p class="intro">Si recién venís, no tenés que poner nada. Dios es Padre, y en la casa del Padre nadie paga entrada.</p>
+      <p class="intro">Los que somos de la iglesia ofrendamos de corazón, para sostenerla entre todos. Lo que hay en esta página es para vos igual, des o no des.</p>
     </div>
   </section>
 
@@ -952,7 +806,6 @@
           <p class="cuando">Domingos a las 19:00, con merienda desde las 18:30. Jueves a las 18:30.</p>
           <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina" target="_blank" rel="noopener">Cómo llegar</a>
           <p class="ayuda">Abre Google Maps con el recorrido desde donde estés.</p>
-          <figure class="foto-real foto-real--baja bloque"><img src="fotos/frente.jpg" width="1200" height="900" alt="Frente de un templo con una cruz (foto de prueba)" loading="lazy"><span class="prueba">Foto de prueba</span></figure>
         </div>
         <iframe class="mapa" title="Mapa: Remedios de Escalada 1040, Bahía Blanca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                 src="https://www.google.com/maps?q=Remedios+de+Escalada+1040%2C+Bah%C3%ADa+Blanca%2C+Buenos+Aires%2C+Argentina&amp;z=16&amp;output=embed"></iframe>
@@ -964,60 +817,17 @@
   <section class="seccion seccion--noche oscuro" id="contacto">
     <div class="ancho">
       <h2>Contacto</h2>
-      <div class="dos bloque">
-        <dl class="ficha">
-          <div>
-            <dt>Mail</dt>
-            <dd>-----@gmail.com</dd>
-          </div>
-          <div>
-            <dt>Teléfono</dt>
-            <dd>291-5------</dd>
-          </div>
-        </dl>
+      <p class="intro">Lo mejor es charlar cara a cara. Vení a tomar algo con nosotros y preguntá lo que quieras.</p>
+      <dl class="ficha bloque">
         <div>
-          <h3>Redes</h3>
-          <ul class="redes">
-            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Instagram</span></li>
-            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="8" r="2.5"/><path d="M16 13.6c2.9-.3 5 1.8 5 4.9"/></svg>Facebook</span></li>
-            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>YouTube</span></li>
-            <li><span class="red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>WhatsApp</span></li>
-          </ul>
-          <p class="redes-ayuda"><span class="falta">Cada botón abre su red cuando esté el link.</span></p>
-        </div>
-      </div>
-
-      <aside class="nota">
-        <p class="nota-titulo">Nota para los pastores: Contacto</p>
-        <ul>
-          <li>El mail y el teléfono definitivos.</li>
-          <li>Los links de las redes que quieren mostrar.</li>
-          <li>Quién contesta los mensajes.</li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <!-- RESUMEN PARA LOS PASTORES -->
-  <section class="pastores" id="elegir">
-    <div class="ancho">
-      <h2>Para los pastores: lo que eligieron</h2>
-      <p class="intro">Marquen "Queremos esta sección" en cada recuadro amarillo. Acá queda el resumen para mandarlo. La portada con los horarios, Dónde estamos y Contacto van siempre.</p>
-      <div class="pastores-listas">
-        <div>
-          <h3>Van</h3>
-          <ul id="lista-si"><li>Todavía no marcaron ninguna.</li></ul>
+          <dt>Cuándo</dt>
+          <dd>Domingos 18:30, en la merienda</dd>
         </div>
         <div>
-          <h3>Por ahora no</h3>
-          <ul id="lista-no"><li>Tu primera visita</li><li>Quiénes somos</li><li>Qué hacemos</li><li>Educación</li><li>Videos</li><li>Agenda</li><li>Pedido de oración</li><li>Ofrendas</li></ul>
+          <dt>Dónde</dt>
+          <dd>Remedios de Escalada 1040, Bahía Blanca</dd>
         </div>
-      </div>
-      <div class="pastores-acciones">
-        <a class="boton" id="enviar-wa" href="https://wa.me/?text=Web%20de%20Pueblo%20de%20Dios" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-        <button class="boton boton--clara" type="button" id="copiar">Copiar el resumen</button>
-        <p class="estado" id="copiar-estado" role="status"></p>
-      </div>
+      </dl>
     </div>
   </section>
 
@@ -1122,64 +932,11 @@
     barra.classList.add("visible");
   }
 
-  // Ver el borrador con o sin las notas para los pastores
-  var alternar = document.getElementById("alternar-notas");
-  alternar.addEventListener("click", function () {
-    var sin = document.body.classList.toggle("sin-notas");
-    alternar.textContent = sin ? "Ver con notas" : "Ver sin notas";
-    alternar.setAttribute("aria-pressed", String(sin));
-  });
-
-  // Elección de secciones y resumen
-  var CLAVE = "pdd-borrador-secciones";
-  var casillas = Array.prototype.slice.call(document.querySelectorAll("input[data-seccion]"));
-  var mensaje = "";
-  var guardado = {};
-  try { guardado = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch (e) { guardado = {}; }
-  function pintarLista(id, items, vacio) {
-    var ul = document.getElementById(id);
-    ul.textContent = "";
-    (items.length ? items : [vacio]).forEach(function (t) {
-      var li = document.createElement("li");
-      li.textContent = t;
-      ul.appendChild(li);
-    });
-  }
-  function actualizar() {
-    var si = [], no = [], estado = {};
-    casillas.forEach(function (c) {
-      (c.checked ? si : no).push(c.dataset.seccion);
-      estado[c.dataset.seccion] = c.checked;
-    });
-    try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) { /* sin guardado, sigue igual */ }
-    pintarLista("lista-si", si, "Todavía no marcaron ninguna.");
-    pintarLista("lista-no", no, "Marcaron todas.");
-    mensaje = "Web de Pueblo de Dios\n\nSecciones que queremos:\n" +
-      (si.length ? si.map(function (s) { return "- " + s; }).join("\n") : "- (ninguna todavía)") +
-      "\n\nPor ahora no:\n" +
-      (no.length ? no.map(function (s) { return "- " + s; }).join("\n") : "- (ninguna)");
-    document.getElementById("enviar-wa").href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
-  }
-  casillas.forEach(function (c) {
-    if (guardado[c.dataset.seccion]) c.checked = true;
-    c.addEventListener("change", actualizar);
-  });
-  actualizar();
-
-  document.getElementById("copiar").addEventListener("click", function () {
-    var estado = document.getElementById("copiar-estado");
-    function listo() { estado.textContent = "Resumen copiado."; }
-    function fallo() { estado.textContent = "No se pudo copiar. Usá el botón de WhatsApp."; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(mensaje).then(listo, fallo);
-    } else { fallo(); }
-  });
-
   // Pedido de oración: por ahora es una demostración, no envía ni guarda nada
   document.getElementById("pedido").addEventListener("submit", function (e) {
     e.preventDefault();
     document.getElementById("pedido-estado").textContent =
-      "Demostración: el pedido no se envió ni se guardó. Cuando esté definido quién los recibe, le llega a esa persona.";
+      "Tu pedido no se envió: este formulario todavía no está conectado. Vení el jueves a las 18:30 o el domingo a las 18:30 y oramos con vos.";
   });
 })();
 </script>
