@@ -426,16 +426,56 @@
   .portada--foto {
     position: relative;
     background:
-      linear-gradient(180deg, rgba(15, 27, 45, .9) 0%, rgba(15, 27, 45, .72) 45%, rgba(15, 27, 45, .94) 100%),
-      url("fotos/portada.jpg") center 30% / cover no-repeat,
+      url("fotos/saludos.jpg") 62% 0 / auto 27rem no-repeat,
       var(--noche);
   }
-  .portada--foto .ancho { position: relative; }
+  .portada-video { position: absolute; inset: 0 0 auto; width: 100%; height: 27rem; object-fit: cover; object-position: 62% 50%; }
+  .portada--foto::before { content: ""; position: absolute; inset: 0 0 auto; height: 27.1rem; z-index: 1; background: linear-gradient(180deg, rgba(15, 27, 45, .3) 0%, rgba(15, 27, 45, .5) 55%, var(--noche) 99%); }
+  .portada--foto .ola { position: relative; z-index: 2; }
+  @media (min-width: 52rem) {
+    .portada--foto { background: url("fotos/saludos.jpg") 50% 100% / 100% auto no-repeat, var(--noche); }
+    .portada-video { height: 100%; object-position: 50% 100%; }
+    .portada--foto::before { height: auto; bottom: 0; background: linear-gradient(90deg, rgba(15, 27, 45, .88) 0%, rgba(15, 27, 45, .6) 45%, rgba(15, 27, 45, .12) 100%), linear-gradient(180deg, rgba(15, 27, 45, 0) 55%, rgba(15, 27, 45, .88) 80%); }
+  }
+  .portada--foto .ancho { position: relative; z-index: 2; }
   .prueba--portada { left: auto; right: 0; top: -.25rem; }
   .video--foto { position: relative; padding: 0; overflow: hidden; background: var(--noche); }
   .video--foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
   .video--foto .play, .video--foto .video-texto { position: relative; z-index: 1; }
   .video-texto { max-width: 26ch; padding: .3rem .7rem; border-radius: .5rem; background: rgba(15, 27, 45, .7); color: #fff; }
+
+  /* ---------- Material real del culto ---------- */
+  .area-foto video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #adoracion .area-foto img, #adoracion .area-foto video { object-position: 50% 12%; }
+  .foto-salon { aspect-ratio: 5 / 2; margin-top: clamp(1.75rem, 5vw, 3.25rem); }
+  .foto-salon img { object-position: 50% 95%; }
+
+  /* ---------- ¿Cómo venís? ---------- */
+  .venis { display: grid; gap: 1.25rem; }
+  .venis-frases { display: grid; gap: .6rem; align-content: start; }
+  .venis-frases button {
+    min-height: 3.25rem; padding: .7rem 1.2rem; text-align: left;
+    background: rgba(255, 255, 255, .08); border: 2px solid rgba(255, 255, 255, .3); border-radius: 1rem;
+    color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.2; cursor: pointer;
+  }
+  .venis-frases button:hover { border-color: #fff; }
+  .venis-frases button[aria-pressed="true"] { background: var(--sol); border-color: var(--sol); color: var(--noche); }
+  .placa {
+    display: grid; align-content: center; gap: 1.1rem; justify-items: start;
+    min-height: 17rem; padding: 1.75rem 1.5rem; border-radius: 1rem; overflow: hidden;
+    background: var(--sello-fuerte); color: #fff;
+  }
+  .placa blockquote { margin: 0; font-weight: 900; letter-spacing: -.015em; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; text-wrap: balance; }
+  .placa p { font-size: .9375rem; line-height: 1.4; }
+  .placa [hidden] { display: none; }
+  .placa.con-video { padding: 0; justify-items: center; }
+  .placa video { display: block; height: min(80vh, 40rem); max-width: 100%; aspect-ratio: 9 / 16; background: #000; }
+  .venis-paso h3 { margin-bottom: .4rem; }
+  .venis-paso .acciones { margin-top: 1rem; }
+  @media (min-width: 52rem) {
+    .venis { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.75rem clamp(2rem, 5vw, 4rem); }
+    .placa { grid-column: 2; grid-row: 1 / span 2; min-height: 25rem; padding: 2.5rem 2.75rem; }
+  }
 
   /* ---------- Barra fija del celular ---------- */
   .barra-movil {
@@ -531,7 +571,7 @@
 <main>
 
   <!-- PORTADA -->
-  <section class="portada portada--foto oscuro" id="inicio">
+  <section class="portada portada--foto oscuro" id="inicio" data-fondo="videos/saludos.mp4">
     <div class="ancho">
       <div class="portada-grilla">
         <img class="sello" src="logo.webp" width="640" height="640"
@@ -645,6 +685,7 @@
           </ul>
         </div>
       </div>
+      <figure class="foto-real foto-salon"><img src="fotos/salon.jpg" width="1280" height="720" alt="Nuestro salón, con la gente saludándose al terminar el culto" loading="lazy"></figure>
     </div>
   </section>
 
@@ -696,7 +737,7 @@
         <p class="subintro">Para los que ya vienen y quieren dar una mano.</p>
         <ul class="areas">
         <li id="adoracion">
-          <figure class="area-foto"><img src="fotos/g-adoracion.jpg" width="960" height="384" alt="Banda tocando en un culto" loading="lazy"></figure>
+          <figure class="area-foto" data-fondo="videos/banda.mp4"><img src="fotos/banda.jpg" width="800" height="450" alt="Nuestros músicos cantando en un culto" loading="lazy"></figure>
           <h4>Adoración</h4>
           <p class="area-texto">Los músicos y cantantes que acompañan las canciones en cada culto.</p>
           <p class="relacion"><a href="https://claude.ai/artifact/1RyrByxDTsVeBDzjtNEDcq" target="_blank" rel="noopener">Ver el cancionero del domingo</a></p>
@@ -740,9 +781,28 @@
   <!-- VIDEOS -->
   <section class="seccion seccion--noche oscuro" id="videos">
     <div class="ancho">
-      <h2>Videos</h2>
-      <p class="intro">Acá vas a poder ver un pedacito de lo que vivimos, antes de venir.</p>
-      <p class="proximamente">Próximamente</p>
+      <h2>¿Cómo venís?</h2>
+      <p class="intro">Elegí la frase que más se parezca a vos.</p>
+      <div class="venis bloque">
+        <div class="venis-frases" id="venis-frases" role="group" aria-label="Frases para elegir">
+          <button type="button" aria-pressed="true">“Se me pasó el tren”</button>
+          <button type="button" aria-pressed="false">“Voy tirando”</button>
+          <button type="button" aria-pressed="false">“Ya probé y no pude”</button>
+        </div>
+        <div class="placa" id="placa" aria-live="polite">
+          <blockquote id="placa-frase">Dios todavía no terminó con vos.</blockquote>
+          <p id="placa-quien">Pastor Carlos, en nuestro culto del 29 de noviembre de 2026</p>
+          <button class="boton boton--sol" type="button" id="placa-ver">Ver el video</button>
+        </div>
+        <div class="venis-paso">
+          <h3>¿Querés hablarlo con alguien?</h3>
+          <p>Los domingos a las 18:30 hay merienda. Vení como estás, no hace falta que sepas nada de la Biblia.</p>
+          <div class="acciones">
+            <a class="boton boton--sol" href="#soy-nuevo">Quiero ir</a>
+            <a class="boton boton--linea" href="#oracion">Oren por mí</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -941,6 +1001,55 @@
     }).observe(accionesPortada);
   } else if (barra) {
     barra.classList.add("visible");
+  }
+
+  // ¿Cómo venís?: cada frase muestra lo que dijo el pastor y su video
+  var CLIPS = [
+    { frase: "Dios todavía no terminó con vos.", archivo: "videos/oportunidades.mp4" },
+    { frase: "Dios no te llamó a sobrevivir.", archivo: "videos/sobrevivir.mp4" },
+    { frase: "Nunca permitamos que las frustraciones del ayer condicionen nuestro presente.", archivo: "videos/elefante.mp4" }
+  ];
+  var placa = document.getElementById("placa"), elegida = 0;
+  var partesPlaca = ["placa-frase", "placa-quien", "placa-ver"].map(function (id) { return document.getElementById(id); });
+  var frases = Array.prototype.slice.call(document.querySelectorAll("#venis-frases button"));
+  frases.forEach(function (b, n) {
+    b.addEventListener("click", function () {
+      var v = placa.querySelector("video");
+      if (v) { v.pause(); v.remove(); }
+      elegida = n;
+      placa.classList.remove("con-video");
+      partesPlaca.forEach(function (p) { p.hidden = false; });
+      partesPlaca[0].textContent = CLIPS[n].frase;
+      frases.forEach(function (x, i) { x.setAttribute("aria-pressed", String(i === n)); });
+    });
+  });
+  partesPlaca[2].addEventListener("click", function () {
+    var v = document.createElement("video");
+    v.src = CLIPS[elegida].archivo; v.controls = true; v.playsInline = true;
+    v.setAttribute("aria-label", CLIPS[elegida].frase);
+    partesPlaca.forEach(function (p) { p.hidden = true; });
+    placa.classList.add("con-video"); placa.appendChild(v); v.focus();
+    var r = v.play(); if (r) r.catch(function () { /* quedan los controles a la vista */ });
+  });
+
+  // Videos de fondo, sin sonido. Con "reducir movimiento" o ahorro de datos queda la foto.
+  var red = navigator.connection || {};
+  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) && !red.saveData) {
+    document.querySelectorAll("[data-fondo]").forEach(function (lugar) {
+      function poner() {
+        var v = document.createElement("video"), foto = lugar.querySelector(":scope > img");
+        v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+        v.addEventListener("loadeddata", function () {
+          if (foto) foto.replaceWith(v); else { v.className = "portada-video"; lugar.prepend(v); }
+          var r = v.play(); if (r) r.catch(function () {});
+        }, { once: true });
+        v.src = lugar.dataset.fondo; v.load();
+      }
+      if (!("IntersectionObserver" in window)) return poner();
+      var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); poner(); } }, { rootMargin: "300px" });
+      o.observe(lugar);
+    });
   }
 
   // Pedido de oración: por ahora es una demostración, no envía ni guarda nada
