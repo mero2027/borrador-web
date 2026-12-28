@@ -353,6 +353,7 @@
     font-weight: 500;
   }
   .campo textarea { min-height: 7rem; resize: vertical; }
+  .pedido .aclara { font-size: 1rem; line-height: 1.45; color: var(--noche); }
   .tilde { display: flex; gap: .65rem; align-items: flex-start; }
   .tilde input { width: 1.25rem; height: 1.25rem; margin-top: .15rem; accent-color: var(--sello-fuerte); flex: none; }
   .pedido .boton { justify-self: start; }
@@ -827,8 +828,9 @@
             <textarea name="pedido"></textarea>
           </label>
           <label class="campo">Tu mail o teléfono, si querés que te escribamos
-            <input type="text" name="respuesta">
+            <input type="text" name="respuesta" aria-describedby="nota-1">
           </label>
+          <p class="aclara" id="nota-1">Si querés que te contestemos, dejanos acá un mail o un teléfono. De vos solo sabemos lo que nos quieras contar.</p>
           <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="boton" type="submit">Enviar</button>
           <p class="estado" role="status"></p>
@@ -879,8 +881,9 @@
             <input type="text" name="nombre" autocomplete="name">
           </label>
           <label class="campo">Tu mail o teléfono, para contestarte
-            <input type="text" name="respuesta">
+            <input type="text" name="respuesta" aria-describedby="nota-2">
           </label>
+          <p class="aclara" id="nota-2">Si querés que te contestemos, dejanos acá un mail o un teléfono. De vos solo sabemos lo que nos quieras contar.</p>
           <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="boton" type="submit">Enviar</button>
           <p class="estado" role="status"></p>
