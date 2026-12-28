@@ -3,10 +3,6 @@
 (function () {
   "use strict";
   var B = "\u0001";
-  // CONTACTO: el canal que elija la iglesia. Vacío, el botón lleva a la sección Contacto.
-  // Donde va {texto} se pone solo el mensaje. Ejemplos:
-  //   "mailto:iglesia@ejemplo.com?subject=Web&body={texto}"   "https://wa.me/549291XXXXXXX?text={texto}"   "https://www.instagram.com/cuenta"
-  var CONTACTO = "";
   var CLAVE = "pdd-cursos-1";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
@@ -40,12 +36,12 @@
   };
   function ico(k) { return svg('<path d="' + (IC[k] || IC.hacer) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'); }
 
-  // Tapas: fotos de prueba, en fotos/c-<curso>.jpg
+  // Tapas: en fotos/c-<curso>.jpg
   var ALT = {
     discipulado: "Dos jóvenes subiendo juntos una escalera", familia: "Un papá y su hijo caminando de la mano", liderazgo: "Un joven ayudando a una compañera",
     finanzas: "Una mano escribiendo en un cuaderno", historia: "Un hombre leyendo en una escalera de mármol", teologia: "Un joven leyendo en un aula"
   };
-  function tapa(id) { return '<span class="tapa-curso"><img src="fotos/c-' + id + '.jpg" width="1200" height="750" alt="' + ALT[id] + ' (foto de prueba)"><span class="prueba">Foto de prueba</span></span>'; }
+  function tapa(id) { return '<span class="tapa-curso"><img src="fotos/c-' + id + '.jpg" width="1200" height="750" alt="' + ALT[id] + '"></span>'; }
 
   // ---------- Catálogo ----------
   var CURSOS = [
@@ -89,7 +85,8 @@
   }
   function hechos(c) { return pasosDe(c).filter(function (x) { return M.h[x.id]; }).length; }
   function rotulo(c, l) { return l.sin ? "Para empezar" : c.unidad + " " + l.id.slice(1); }
-  function avisar(t) { return CONTACTO ? CONTACTO.replace("{texto}", encodeURIComponent(t)) : "index.html#contacto"; }
+  // Lleva a la caja de mensaje de la iglesia, ya empezada
+  function avisar(t) { return ' href="index.html#contacto" data-mensaje="' + esc(t) + '"'; }
 
   function pintarCatalogo() {
     var ul = $("#catalogo"); if (!ul) return;
@@ -131,6 +128,8 @@
       f.opciones.map(function (m) { return boton(m, m.t); }).join("") + "</div>" + (f.general ? boton(f.general, f.general.boton, 1) : "") + '<p class="filtro-nota">Queda guardado solo en este aparato.</p></div>' + tapa(c.id) + "</div></section>";
     aula.querySelectorAll("[data-filtro]").forEach(function (b) { b.addEventListener("click", function () { M.f[c.id] = b.dataset.filtro; guardar(); if (/^#curso-[a-z]+-/.test(location.hash)) history.replaceState(null, "", "#curso-" + c.id); mostrar(true); }); });
   }
+  // La edad que eligió en el filtro, para que la iglesia sepa quién lo puede acompañar
+  function edad(id) { var f = filtro(id), o = f && f.opciones.filter(function (m) { return m.v === M.f[id]; })[0]; return o ? " Mi edad: " + o.t.toLowerCase() + "." : " Mi edad: "; }
   function verCurso(c) {
     if (filtro(c.id) && !elegido(c.id)) return preguntar(c);
     var i = info(c.id), t = pasosDe(c), n = hechos(c), primero = t.filter(function (x) { return !M.h[x.id]; })[0] || t[0];
@@ -140,7 +139,7 @@
     aula.innerHTML = '<section class="curso-cabeza"><div class="ancho curso-cabeza-grilla"><div><p class="volver"><a href="#educacion">Volver a Educación</a></p><h1 tabindex="-1">' + c.n + "</h1>" +
       '<p class="curso-sub">' + i.dato + '.</p><p class="curso-abierto">Es de la iglesia y está abierto para todos. No se vende ni hay que registrarse.</p>' +
       (n ? barraAvance(n, t.length) + '<p class="avance-txt">Hiciste ' + n + " de " + t.length + " pasos</p>" : "") +
-      '<div class="acciones">' + (sigue ? '<a class="boton boton--sol" href="#' + ir + '">Seguir donde quedé</a>' : '<button class="boton boton--sol" type="button" data-quiero>Quiero hacerlo</button>') + "</div></div>" + tapa(c.id) + "</div></section>" +
+      '<div class="acciones">' + (sigue ? '<a class="boton boton--sol" href="#' + ir + '">Seguir donde quedé</a>' : '<button class="boton boton--sol" type="button" data-quiero>Quiero hacerlo</button>') + '<a class="boton boton--clara"' + avisar("Hola, quiero un tutor para " + c.n + "." + edad(c.id)) + '>Quiero un tutor</a>' + "</div></div>" + tapa(c.id) + "</div></section>" +
       '<div class="ancho curso-cuerpo"><section>' + verManuales(c) + '<h2>El recorrido</h2>' + recorrido(c) + '</section><aside><h2>Cómo se hace</h2><ol class="como"><li>Leés una parte corta.</li><li>Hacés la tarea ahí mismo.</li><li>Tocás "Listo, sigo" y pasás a lo que viene.</li></ol><p class="aclara-aula">Lo que escribís queda guardado solo en este aparato.</p>' +
       '<h2>Recursos</h2><ul class="recursos">' + (filtro(c.id) ? "" : '<li><strong>Manual en PDF</strong><span>' + c.manual + '</span><span class="proximamente">Próximamente</span></li>') +
       (c.guia ? '<li><strong><a href="#' + c.id + '-guia">' + c.guia.t + "</a></strong></li>" : "") + (c.hizo ? '<li><strong><a href="#' + c.id + '-hizo">' + c.hizo.t + "</a></strong></li>" : "") + "</ul></aside></div>" + dialogo(c, ir);
@@ -151,7 +150,7 @@
   }
   function dialogo(c, ir) {
     return '<dialog class="quiero" aria-labelledby="quiero-t"><h2 id="quiero-t">Quiero hacer ' + c.n + '</h2><a class="boton" href="#' + ir + '">Empezar ahora</a>' +
-      '<a class="boton boton--clara"' + (CONTACTO ? ' target="_blank" rel="noopener"' : "") + ' href="' + esc(avisar("Hola, quiero hacer " + c.n + " con la iglesia.")) + '">Avisarle a la iglesia</a>' +
+      '<a class="boton boton--clara"' + avisar("Hola, quiero hacer " + c.n + " con la iglesia.") + '>Avisarle a la iglesia</a>' +
       '<button class="enlace" type="button" data-cerrar>Ahora no</button></dialog>';
   }
 

@@ -292,7 +292,7 @@
   .subintro { margin-top: .3rem; color: var(--tinta-2); }
   .areas { display: grid; margin-top: 1rem; border-top: 2px solid var(--noche); }
   .areas li { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid #BCCDE3; scroll-margin-top: 5rem; }
-  .areas h4 { font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: .3rem; }
+  .areas h3, .areas h4 { font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: .3rem; }
   .area-cabeza { display: flex; align-items: center; gap: .8rem; }
   .area-cabeza h4 { margin: 0; }
   .lider-nombre { font-weight: 700; line-height: 1.3; }
@@ -357,8 +357,12 @@
   .tilde input { width: 1.25rem; height: 1.25rem; margin-top: .15rem; accent-color: var(--sello-fuerte); flex: none; }
   .pedido .boton { justify-self: start; }
 
+  .trampa { position: absolute; left: -999rem; width: 1px; height: 1px; }
+  .pedido .estado:empty { display: none; }
+
   /* Ofrendas y contacto */
   .ficha { display: grid; gap: 1.1rem; }
+  .ficha a { color: inherit; }
   .ficha dt { font-size: .9375rem; font-weight: 600; color: var(--tinta-2); }
   .oscuro .ficha dt { color: #B9C7DC; }
   .ficha dd { font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.6rem); line-height: 1.25; overflow-wrap: anywhere; }
@@ -524,7 +528,7 @@
     .mapa { aspect-ratio: 16 / 10; }
     .boton--chico { min-height: 2.75rem; padding: .55rem 1rem; font-size: .9375rem; }
     .area-texto { font-size: 1rem; }
-    .areas h4 { font-size: 1.3rem; }
+    .areas h3, .areas h4 { font-size: 1.3rem; }
     .avatar--chico { width: 3.5rem; }
     .relacion { margin-top: .45rem; }
   }
@@ -702,58 +706,33 @@
           <figure class="area-foto"><img src="fotos/g-amiguitos.jpg" width="960" height="384" alt="Chicos dibujando en una clase" loading="lazy"></figure>
           <h4>Amiguitos de Jesús</h4>
           <p class="area-texto">Para chicos de hasta 12 años. Aprenden de Jesús con juegos, canciones e historias, en dos aulas según la edad.</p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="adolescentes">
           <figure class="area-foto"><img src="fotos/g-adolescentes.jpg" width="960" height="384" alt="Adolescentes caminando juntos" loading="lazy"></figure>
           <h4>Adolescentes</h4>
           <p class="area-texto">Para chicos y chicas de 13 a 17 años: un lugar para juntarse, hablar de lo que les pasa y conocer a Jesús.</p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="jovenes">
           <figure class="area-foto"><img src="fotos/g-jovenes.jpg" width="960" height="384" alt="Jóvenes reunidos con la Biblia" loading="lazy"></figure>
           <h4>Jóvenes</h4>
           <p class="area-texto">Para jóvenes de 18 en adelante: amistad, preguntas de verdad y fe para la vida de todos los días.</p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Nos juntamos los sábados a las 12:30. Vení directo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Nos juntamos los sábados a las 12:30. Vení directo.</span></div></li>
         <li id="hombres">
           <figure class="area-foto"><img src="fotos/g-hombres.jpg" width="960" height="384" alt="Hombres orando juntos" loading="lazy"></figure>
           <h4>Hombres</h4>
           <p class="area-texto">Para varones de todas las edades: charlas sinceras, algo rico para comer y amigos para la semana.</p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="mujeres">
           <figure class="area-foto"><img src="fotos/g-mujeres.jpg" width="960" height="384" alt="Mujeres en una mesa de estudio" loading="lazy"></figure>
           <h4>Mujeres</h4>
           <p class="area-texto">Para mujeres de todas las edades: compartir lo que viven, orar juntas y acompañarse.</p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="matrimonios">
           <figure class="area-foto"><img src="fotos/g-matrimonios.jpg" width="960" height="384" alt="Manos de una pareja sobre una Biblia" loading="lazy"></figure>
           <h4>Matrimonios</h4>
           <p class="area-texto">Para parejas casadas o que piensan casarse: herramientas para cuidar la pareja y la familia.</p>
           <p class="relacion">Va bien con el curso <a href="educacion.html#curso-familia">Familia</a>.</p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
-        </ul>
-      </div>
-
-      <div class="bloque" id="equipos">
-        <h3 class="subtitulo">Equipos de servicio</h3>
-        <p class="subintro">Para los que ya vienen y quieren dar una mano.</p>
-        <ul class="areas">
-        <li id="adoracion">
-          <figure class="area-foto" data-fondo="videos/banda.mp4"><img src="fotos/banda.jpg" width="800" height="450" alt="Nuestros músicos cantando en un culto" loading="lazy"></figure>
-          <h4>Adoración</h4>
-          <p class="area-texto">Los músicos y cantantes que acompañan las canciones en cada culto.</p>
-          <p class="relacion"><a href="https://claude.ai/artifact/1RyrByxDTsVeBDzjtNEDcq" target="_blank" rel="noopener">Ver el cancionero del domingo</a></p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
-        <li id="intercesion">
-          <figure class="area-foto"><img src="fotos/g-intercesion.jpg" width="960" height="384" alt="Grupo abrazado orando" loading="lazy"></figure>
-          <h4>Intercesión</h4>
-          <p class="area-texto">Un grupo que se junta a orar por la gente y por lo que está pasando cada uno.</p>
-          <p class="relacion"><a href="#oracion">Quiero que oren por mí</a></p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
-        <li id="ujieres">
-          <figure class="area-foto"><img src="fotos/g-ujieres.jpg" width="960" height="384" alt="Señora sonriendo en la puerta" loading="lazy"></figure>
-          <h4>Ujieres</h4>
-          <p class="area-texto">Los que te reciben en la puerta, te ayudan a encontrar lugar y responden tus dudas el día del culto.</p>
-          <p class="relacion">Si es tu primera vez, son los primeros que vas a conocer. <a href="#soy-nuevo">Tu primera visita</a></p>
-          <div class="sumarme"><a class="boton boton--chico" href="#donde-estamos">Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         </ul>
       </div>
 
@@ -847,21 +826,15 @@
           <label class="campo">Tu pedido
             <textarea name="pedido"></textarea>
           </label>
-          <label class="tilde"><input type="checkbox" name="contacto"> Quiero que alguien de la iglesia me escriba</label>
-          <button class="boton" type="submit">Enviar pedido</button>
-          <p class="estado" id="pedido-estado" role="status"></p>
+          <label class="campo">Tu mail o teléfono, si querés que te escribamos
+            <input type="text" name="respuesta">
+          </label>
+          <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="boton" type="submit">Enviar</button>
+          <p class="estado" role="status"></p>
         </form>
       </div>
 
-    </div>
-  </section>
-
-  <!-- OFRENDAS -->
-  <section class="seccion seccion--blanca" id="ofrendas">
-    <div class="ancho">
-      <h2>Ofrendas</h2>
-      <p class="intro">Si recién venís, no tenés que poner nada. Dios es Padre, y en la casa del Padre nadie paga entrada.</p>
-      <p class="intro">Los que somos de la iglesia ofrendamos de corazón, para sostenerla entre todos. Lo que hay en esta página es para vos igual, des o no des.</p>
     </div>
   </section>
 
@@ -887,16 +860,71 @@
     <div class="ancho">
       <h2>Contacto</h2>
       <p class="intro">Lo mejor es charlar cara a cara. Vení a tomar algo con nosotros y preguntá lo que quieras.</p>
-      <dl class="ficha bloque">
-        <div>
-          <dt>Cuándo</dt>
-          <dd>Domingos 18:30, en la merienda</dd>
-        </div>
-        <div>
-          <dt>Dónde</dt>
-          <dd>Remedios de Escalada 1040, Bahía Blanca</dd>
-        </div>
-      </dl>
+      <div class="dos bloque">
+        <dl class="ficha" id="ficha">
+          <div>
+            <dt>Cuándo</dt>
+            <dd>Domingos 18:30, en la merienda</dd>
+          </div>
+          <div>
+            <dt>Dónde</dt>
+            <dd>Remedios de Escalada 1040, Bahía Blanca</dd>
+          </div>
+        </dl>
+        <form class="pedido" id="mensaje" novalidate>
+          <label class="campo">Tu mensaje
+            <textarea name="mensaje"></textarea>
+          </label>
+          <label class="campo">Tu nombre (si querés)
+            <input type="text" name="nombre" autocomplete="name">
+          </label>
+          <label class="campo">Tu mail o teléfono, para contestarte
+            <input type="text" name="respuesta">
+          </label>
+          <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="boton" type="submit">Enviar</button>
+          <p class="estado" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPOS -->
+  <section class="seccion" id="equipos">
+    <div class="ancho">
+      <div>
+        <h2>Equipos de servicio</h2>
+        <p class="intro">Para los que ya vienen y quieren dar una mano.</p>
+        <ul class="areas bloque">
+        <li id="adoracion">
+          <figure class="area-foto" data-fondo="videos/banda.mp4"><img src="fotos/banda.jpg" width="800" height="450" alt="Nuestros músicos cantando en un culto" loading="lazy"></figure>
+          <h3>Adoración</h3>
+          <p class="area-texto">Los músicos y cantantes que acompañan las canciones en cada culto.</p>
+          <p class="relacion"><a href="https://claude.ai/artifact/1RyrByxDTsVeBDzjtNEDcq" target="_blank" rel="noopener">Ver el cancionero del domingo</a></p>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
+        <li id="intercesion">
+          <figure class="area-foto"><img src="fotos/g-intercesion.jpg" width="960" height="384" alt="Dos personas abrazándose en nuestro salón" loading="lazy"></figure>
+          <h3>Intercesión</h3>
+          <p class="area-texto">Un grupo que se junta a orar por la gente y por lo que está pasando cada uno.</p>
+          <p class="relacion"><a href="#oracion">Quiero que oren por mí</a></p>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
+        <li id="ujieres">
+          <figure class="area-foto"><img src="fotos/g-ujieres.jpg" width="960" height="384" alt="Un hombre sonriendo mientras se saludan en el culto" loading="lazy"></figure>
+          <h3>Ujieres</h3>
+          <p class="area-texto">Los que te reciben en la puerta, te ayudan a encontrar lugar y responden tus dudas el día del culto.</p>
+          <p class="relacion">Si es tu primera vez, son los primeros que vas a conocer. <a href="#soy-nuevo">Tu primera visita</a></p>
+          <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este equipo.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFRENDAS -->
+  <section class="seccion seccion--blanca" id="ofrendas">
+    <div class="ancho">
+      <h2>Ofrendas</h2>
+      <p class="intro">Si recién venís, no tenés que poner nada. Dios es Padre, y en la casa del Padre nadie paga entrada.</p>
+      <p class="intro">Los que somos de la iglesia ofrendamos de corazón, para sostenerla entre todos. Lo que hay en esta página es para vos igual, des o no des.</p>
     </div>
   </section>
 
@@ -914,6 +942,7 @@
   </div>
 </footer>
 
+<script src="contacto.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1052,12 +1081,48 @@
     });
   }
 
-  // Pedido de oración: por ahora es una demostración, no envía ni guarda nada
-  document.getElementById("pedido").addEventListener("submit", function (e) {
-    e.preventDefault();
-    document.getElementById("pedido-estado").textContent =
-      "Tu pedido no se envió: este formulario todavía no está conectado. Vení el domingo a las 18:30 y oramos con vos.";
+  // Contacto: los datos se cargan en contacto.js
+  var IG = window.IGLESIA, ficha = document.getElementById("ficha");
+  function dato(nombre, texto, url) {
+    var d = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd"), a = document.createElement("a");
+    dt.textContent = nombre; a.textContent = texto; a.href = url;
+    if (/^https/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+    dd.appendChild(a); d.appendChild(dt); d.appendChild(dd); ficha.appendChild(d);
+  }
+  if (IG.whatsapp) dato("WhatsApp", "Escribinos", "https://wa.me/" + IG.whatsapp);
+  if (IG.mail) dato("Mail", IG.mail, "mailto:" + IG.mail);
+  if (IG.instagram) dato("Instagram", "Ver Instagram", IG.instagram);
+  if (IG.facebook) dato("Facebook", "Ver Facebook", IG.facebook);
+  if (IG.youtube) dato("YouTube", "Ver YouTube", IG.youtube);
+
+  // "Quiero sumarme" abre la caja de mensaje ya empezada
+  document.querySelectorAll("[data-sumarme]").forEach(function (a) {
+    a.dataset.mensaje = "Hola, quiero sumarme a " + a.closest("li").querySelector("h3, h4").textContent + ".";
   });
+  window.ponerMensaje = function () {
+    var t = ""; try { t = sessionStorage.getItem("pdd-mensaje") || ""; sessionStorage.removeItem("pdd-mensaje"); } catch (e) { /* queda vacía */ }
+    if (t) document.getElementById("mensaje").elements.mensaje.value = t;
+  };
+  window.ponerMensaje();
+
+  // Las dos cajas: contacto y pedido de oración. La web no guarda nada: el mensaje llega por mail
+  function caja(id, campo, asunto) {
+    var f = document.getElementById(id), estado = f.querySelector(".estado"), boton = f.querySelector("[type=submit]");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var c = f.elements, texto = c[campo].value.trim();
+      if (c.web.value) return;   // solo la completan los robots
+      if (!texto) { estado.textContent = "Escribí algo y lo mandamos."; c[campo].focus(); return; }
+      boton.disabled = true; estado.textContent = "Enviando…";
+      window.mandar(asunto, { Mensaje: texto, Nombre: c.nombre.value.trim(), "Contestar a": c.respuesta.value.trim() }).then(function () {
+        f.reset(); estado.textContent = "Listo, nos llegó. Gracias por escribir.";
+      }, function () {
+        estado.textContent = "No se pudo enviar. Tu mensaje sigue acá: probá de nuevo en un rato, o vení el domingo a las 18:30.";
+      }).then(function () { boton.disabled = false; });
+    });
+  }
+  caja("mensaje", "mensaje", "Mensaje desde la web");
+  caja("pedido", "pedido", "Pedido de oración desde la web");
 })();
 </script>
 
