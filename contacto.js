@@ -7,7 +7,7 @@ window.IGLESIA = {
   instagram: "",   // dirección completa: "https://www.instagram.com/..."
   facebook: "",
   youtube: "",
-  culto: ""        // link del culto de refundación: es el "Video de prueba" de Testimonios
+  culto: "https://youtu.be/y3W6iPS7AjA"        // link del culto de refundación: es el "Video de prueba" de Testimonios
 };
 (function () {
   "use strict";
