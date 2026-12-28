@@ -6,7 +6,8 @@ window.IGLESIA = {
   mail: "",        // "contacto@..."
   instagram: "",   // dirección completa: "https://www.instagram.com/..."
   facebook: "",
-  youtube: ""
+  youtube: "",
+  culto: ""        // link del culto de refundación: es el "Video de prueba" de Testimonios
 };
 (function () {
   "use strict";
