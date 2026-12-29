@@ -290,6 +290,12 @@
   /* Qué hacemos */
   .subtitulo { font-size: clamp(1.5rem, 4.4vw, 2.1rem); letter-spacing: -.01em; }
   .subintro { margin-top: .3rem; color: var(--tinta-2); }
+  .compania { display: grid; gap: .75rem; margin-top: 1rem; }
+  .compania li { background: #fff; border-radius: 1rem; padding: 1.1rem 1.2rem 1.2rem; }
+  .compania h4 { font-weight: 800; font-size: 1.2rem; line-height: 1.2; margin: 0 0 .35rem; }
+  .compania .le-decimos { margin-top: .5rem; font-size: .9375rem; font-weight: 700; color: var(--sello-fuerte); }
+  .compania-boton { margin-top: 1.1rem; }
+  @media (min-width: 52rem) { .compania { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
   .areas { display: grid; margin-top: 1rem; border-top: 2px solid var(--noche); }
   .areas li { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid #BCCDE3; scroll-margin-top: 5rem; }
   .areas h3, .areas h4 { font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: .3rem; }
@@ -702,9 +708,29 @@
     <div class="ancho">
       <h2>Qué hacemos</h2>
       <p class="intro">Los domingos nos juntamos todos, y desde febrero también los jueves. Además, cada uno tiene su grupo, y todos tenemos algo para dar.</p>
+      <div class="bloque" id="acompanamiento">
+        <h3 class="subtitulo">Acá nadie camina solo</h3>
+        <ul class="compania">
+          <li>
+            <h4>Acompañamiento uno a uno</h4>
+            <p>Una persona que te escucha, ora con vos y camina al lado tuyo.</p>
+            <p class="le-decimos">Le decimos Bernabé.</p>
+          </li>
+          <li>
+            <h4>Un grupo pequeño, con gente como vos</h4>
+            <p>De tu edad y de tu mismo género, para hablar de lo que les pasa a ustedes. Los pastores también tienen el suyo.</p>
+            <p class="le-decimos">Le decimos célula.</p>
+          </li>
+          <li>
+            <h4>Actividades para todos</h4>
+            <p>El culto, las reuniones de cada grupo y también momentos para compartir, como la merienda del domingo.</p>
+          </li>
+        </ul>
+        <a class="boton compania-boton" href="#contacto" data-mensaje="Hola, quiero que me acompañen.">Quiero que me acompañen</a>
+      </div>
       <div class="bloque" id="grupos">
         <h3 class="subtitulo">Grupos para vos</h3>
-        <p class="subintro">Para encontrar gente de tu edad o de tu etapa de la vida.</p>
+        <p class="subintro">Para encontrar gente de tu edad o de tu etapa de la vida. Cada tanto, las células se juntan por grupo.</p>
         <ul class="areas">
         <li id="jovenes">
           <figure class="area-foto"><img src="fotos/g-jovenes.jpg" width="960" height="384" alt="Jóvenes reunidos con la Biblia" loading="lazy"></figure>
