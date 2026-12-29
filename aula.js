@@ -52,6 +52,9 @@
     { id: "finanzas", n: "Finanzas del reino" },
     { id: "historia", n: "Historia de la iglesia" }
   ];
+  // En la lista de cursos va la tapa del manual: manuales/<curso>.jpg, o la de una de sus versiones
+  var TAPAS = { teologia: "teologia-hasta-30" };
+  function tapaManual(c) { return '<img class="curso-libro" src="manuales/' + (TAPAS[c.id] || c.id) + '.jpg" width="362" height="513" alt="Tapa del manual de ' + c.n + '">'; }
   function info(id) { return CURSOS.filter(function (c) { return c.id === id; })[0]; }
   var DATOS = {}, espera = {};
   window.CURSO = function (c) { DATOS[c.id + (c.version ? "-" + c.version : "")] = c; };
@@ -94,7 +97,7 @@
     var ul = $("#catalogo"); if (!ul) return;
     ul.innerHTML = CURSOS.map(function (c, i) {
       var de = M.u.indexOf(c.id + "-") === 0 || Object.keys(M.h).some(function (k) { return k.indexOf(c.id + "-") === 0; });
-      return '<li class="curso c-' + c.id + (c.listo ? "" : " curso--prox") + '"><div class="curso-tapa">' + tapa(c.id) + "</div>" +
+      return '<li class="curso c-' + c.id + (c.listo ? "" : " curso--prox") + '"><div class="curso-tapa">' + tapaManual(c) + "</div>" +
         '<div class="curso-datos"><p class="curso-nivel">Nivel ' + (i + 1) + (i ? "" : ", se empieza por acá") + "</p><h3>" +
         (c.listo ? '<a href="#curso-' + c.id + '">' + c.n + "</a>" : c.n) + "</h3>" +
         (c.dato ? '<p class="curso-dato">' + c.dato + "</p>" : "") +

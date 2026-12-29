@@ -21,13 +21,12 @@
 
 /* ---------- Educación: la foto se funde en el color y el texto va encima ---------- */
 .curso .tapa-curso, .curso-cabeza .tapa-curso { background: none; }
-.catalogo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; }
-.curso { position: relative; grid-column: span 6; display: grid; min-height: 7.75rem; border-radius: var(--radio); overflow: hidden; background: var(--celeste); }
-.curso-tapa { position: absolute; inset: 0 0 0 34%; }
-.curso-tapa .tapa-curso { height: 100%; }
-.curso-tapa img { -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 98%); mask-image: linear-gradient(to left, #000 45%, transparent 98%); }
+.catalogo { display: grid; gap: .75rem; }
+.curso { position: relative; display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: .75rem; border-radius: var(--radio); overflow: hidden; background: var(--celeste); }
+.curso-tapa { align-self: start; }
+.curso-libro { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 .35rem .9rem rgba(42, 18, 48, .35); }
 .curso .prueba { display: none; }
-.curso-datos { position: relative; display: grid; align-content: center; justify-items: start; gap: .1rem; width: max-content; max-width: 84%; padding: .8rem 3rem .8rem 1rem; background: linear-gradient(to left, transparent, var(--celeste) 3.5rem); pointer-events: none; }
+.curso-datos { display: grid; justify-items: start; gap: .1rem; pointer-events: none; }
 .curso-nivel, .curso-dato { font-size: .9375rem; line-height: 1.25; }
 .curso h3 { font-weight: 780; font-stretch: 108%; letter-spacing: -.02em; font-size: 1.6rem; line-height: 1.05; }
 .curso h3 a { text-decoration: none; pointer-events: auto; }
@@ -35,23 +34,15 @@
 .curso:has(a:focus-visible) { outline: 3px solid var(--sello); outline-offset: 2px; }
 .curso-entrar { margin-top: .25rem; color: var(--c); font-weight: 700; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .25em; }
 .curso:has(a:hover) .curso-entrar { color: var(--noche); }
-.curso--prox { grid-column: span 2; align-content: end; min-height: 8.5rem; }
-.curso--prox .curso-tapa { inset: 0 0 auto; height: 6rem; }
-.curso--prox img { -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 70%); mask-image: linear-gradient(to top, transparent 2%, #000 70%); }
-.curso--prox .curso-datos { width: auto; max-width: none; padding: 1.3rem .6rem .6rem; background: linear-gradient(to top, var(--celeste) calc(100% - 1.8rem), transparent); }
-.curso--prox h3 { font-size: 1rem; font-stretch: 100%; line-height: 1.1; }
-.curso--prox .curso-nivel, .curso--prox .curso-dato { font-size: .8125rem; }
-.curso--prox .proximamente { padding: 0; background: none; font-size: .8125rem; line-height: 1.3; }
+.curso--prox { grid-template-columns: 4rem minmax(0, 1fr); }
+.curso--prox h3 { font-size: 1.2rem; font-stretch: 100%; line-height: 1.1; }
+.curso--prox .proximamente { padding: 0; background: none; font-size: .9375rem; line-height: 1.3; }
 @media (min-width: 52rem) {
-  .catalogo { gap: 1rem; }
-  .curso { grid-column: span 2; min-height: 12.5rem; }
-  .curso-datos { padding-left: 1.25rem; }
-  .curso--prox .curso-datos { padding: 1.6rem 1.25rem 1.1rem; }
+  .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .curso { grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; padding: 1rem; }
   .curso h3 { font-size: 1.9rem; }
-  .curso--prox { min-height: 11rem; }
-  .curso--prox .curso-tapa { height: 7.5rem; }
+  .curso--prox { grid-template-columns: 5.5rem minmax(0, 1fr); }
   .curso--prox h3 { font-size: 1.35rem; }
-  .curso--prox .curso-nivel, .curso--prox .curso-dato, .curso--prox .proximamente { font-size: .9375rem; }
 }
 
 /* ---------- Página de un curso ---------- */
@@ -280,8 +271,3 @@ body.en-aula .cabecera { position: static; }
 @media (min-width: 1800px) { html { font-size: 137.5%; } }
 @media (prefers-reduced-motion: reduce) { .avance i { transition: none; } }
 .curso-para { margin-top: .35rem; line-height: 1.35; font-size: 1rem; }
-.curso:not(.curso--prox) { display: flex; flex-direction: column; }
-.curso:not(.curso--prox) .curso-tapa { position: static; height: 8rem; }
-.curso:not(.curso--prox) .curso-tapa img { -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 60%); mask-image: linear-gradient(to top, transparent 2%, #000 60%); }
-.curso:not(.curso--prox) .curso-datos { width: auto; max-width: none; grid-template-columns: minmax(0, 1fr); padding: .2rem 1.25rem 1rem; background: none; }
-@media (min-width: 46rem) { .curso:not(.curso--prox) { grid-column: span 3; } .curso:not(.curso--prox) .curso-tapa { height: 11rem; } }
