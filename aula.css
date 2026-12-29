@@ -83,6 +83,9 @@ body.en-aula { padding-bottom: 0; }
 .curso-cuerpo aside h2:not(:first-child) { margin-top: 2.25rem; }
 .leccion { border-bottom: 1px solid var(--linea); }
 .leccion:first-of-type { border-top: 1px solid var(--linea); }
+.leccion--cerrada p { display: grid; gap: 0; margin: 0; padding: 1rem 0; opacity: .6; }
+.leccion--cerrada .leccion-t { grid-row: auto; }
+.leccion--cerrada .leccion-c { grid-row: auto; grid-column: auto; white-space: normal; font-weight: 400; }
 .leccion summary { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: center; padding: 1rem 0; cursor: pointer; list-style: none; }
 .leccion summary::-webkit-details-marker { display: none; }
 .leccion-n { font-weight: 700; font-size: .9375rem; color: var(--c); }

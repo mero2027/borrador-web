@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var B = "\u0001";
-  var CLAVE = "pdd-cursos-1";
+  var CLAVE = "pdd-cursos-2";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var plano = function (h) { var d = document.createElement("i"); d.innerHTML = h; return d.textContent.trim(); };
@@ -84,6 +84,8 @@
     return t;
   }
   function hechos(c) { return pasosDe(c).filter(function (x) { return M.h[x.id]; }).length; }
+  // Escalonado: cada clase se abre cuando están hechos todos los pasos de las anteriores
+  function abierta(c, l) { return c.lecciones.slice(0, c.lecciones.indexOf(l)).every(function (a) { return a.pasos.every(function (p) { return M.h[c.id + "-" + a.id + "-" + p.id]; }); }); }
   function rotulo(c, l) { return l.sin ? "Para empezar" : c.unidad + " " + l.id.slice(1); }
   // Lleva a la caja de mensaje de la iglesia, ya empezada
   function avisar(t) { return ' href="index.html#contacto" data-mensaje="' + esc(t) + '"'; }
@@ -113,6 +115,7 @@
     return c.lecciones.map(function (l) {
       var ids = l.pasos.map(function (p) { return c.id + "-" + l.id + "-" + p.id; }), n = ids.filter(function (x) { return M.h[x]; }).length;
       var aqui = actual && actual.l === l;
+      if (!abierta(c, l)) return '<div class="leccion leccion--cerrada"><p><span class="leccion-n">' + rotulo(c, l) + '</span><span class="leccion-t">' + l.t + '</span><span class="leccion-c">Se abre al terminar lo anterior</span></p></div>';
       return '<details class="leccion"' + (aqui || (!actual && l === c.lecciones[0]) ? " open" : "") + "><summary><span class=\"leccion-n\">" + rotulo(c, l) + '</span><span class="leccion-t">' + l.t + '</span><span class="leccion-c">' +
         (n === ids.length ? "Lista" : n + " de " + ids.length) + "</span></summary><ol>" +
         l.pasos.map(function (p, k) {
@@ -134,7 +137,7 @@
     if (filtro(c.id) && !elegido(c.id)) return preguntar(c);
     var i = info(c.id), t = pasosDe(c), n = hechos(c), primero = t.filter(function (x) { return !M.h[x.id]; })[0] || t[0];
     var sigue = n > 0 || M.u.indexOf(c.id + "-") === 0;
-    var ir = M.u.indexOf(c.id + "-") === 0 && !/-fin$|-guia$|-hizo$|-manual-/.test(M.u) ? M.u : primero.id;
+    var ir = t.some(function (x) { return x.id === M.u && abierta(c, x.l); }) ? M.u : primero.id;
     aula.className = "c-" + c.id;
     aula.innerHTML = '<section class="curso-cabeza"><div class="ancho curso-cabeza-grilla"><div><p class="volver"><a href="#educacion">Volver a Educación</a></p><h1 tabindex="-1">' + c.n + "</h1>" +
       '<p class="curso-sub">' + i.dato + '.</p><p class="curso-abierto">Es de la iglesia y está abierto para todos. No se vende ni hay que registrarse.</p>' +
@@ -270,10 +273,11 @@
   }
   function verFin(c, l) {
     var i = c.lecciones.indexOf(l), s = c.lecciones[i + 1], r = respuestas(c, l), txt = c.n + ". " + rotulo(c, l) + (l.sin ? "" : ": " + l.t) + "\n\n" + r.join("\n\n");
+    var falta = s && !abierta(c, s) && pasosDe(c).filter(function (x) { return !M.h[x.id]; })[0];
     aula.className = "en-paso en-fin c-" + c.id;
     aula.innerHTML = '<div class="aula-barra"><div class="aula-barra-fila"><a class="aula-volver" href="#curso-' + c.id + '">' + c.n + "</a>" + barraAvance(hechos(c), pasosDe(c).length) + '</div></div><div class="fin-leccion">' + tapa(c.id) +
-      '<h1 tabindex="-1">' + (l.sin ? "Ya podés empezar" : "Terminaste la " + rotulo(c, l).toLowerCase()).replace("Terminaste la tema", "Terminaste el tema") + "</h1><p>" + (l.sin ? "" : l.t) + "</p>" +
-      (s ? '<a class="boton boton--sol" href="#' + c.id + "-" + s.id + "-" + s.pasos[0].id + '">Ir a la ' + rotulo(c, s).toLowerCase() + "</a>" : '<a class="boton boton--sol" href="#educacion">Volver a Educación</a>').replace("Ir a la tema", "Ir al tema") +
+      '<h1 tabindex="-1">' + (falta ? "Te quedaron pasos sin hacer" : l.sin ? "Ya podés empezar" : "Terminaste la " + rotulo(c, l).toLowerCase()).replace("Terminaste la tema", "Terminaste el tema") + "</h1><p>" + (l.sin ? "" : l.t) + "</p>" +
+      (falta ? '<a class="boton boton--sol" href="#' + falta.id + '">Completar lo que falta</a>' : s ? '<a class="boton boton--sol" href="#' + c.id + "-" + s.id + "-" + s.pasos[0].id + '">Ir a la ' + rotulo(c, s).toLowerCase() + "</a>" : '<a class="boton boton--sol" href="#educacion">Volver a Educación</a>').replace("Ir a la tema", "Ir al tema") +
       (r.length ? '<section class="entregar"><h2>Mostrarle la tarea a alguien</h2><p>Se arma un mensaje con tus ' + r.length + " respuestas. Vos elegís a quién mandárselo.</p><div class=\"acciones\">" + (navigator.share ? '<button class="boton" type="button" data-compartir>Compartir</button>' : "") + '<button class="boton boton--clara" type="button" data-copiar>Copiar mis respuestas</button></div><p class="resultado" role="status"></p></section>' : "") + "</div>";
     var b = $("[data-copiar]", aula), k = $("[data-compartir]", aula);
     // abre el menú del teléfono (mail, mensajes, redes); si el navegador no deja, copia
@@ -365,6 +369,8 @@
       if (cierraLector) cierraLector();
       var pdf = m[2] === "manual" && versiones(c.id).filter(function (z) { return (z.v || "general") === m[3]; })[0];
       var l = m[2] && !/guia|hizo|manual/.test(m[2]) && c.lecciones.filter(function (x) { return x.id === m[2]; })[0], x = l && pasosDe(c).filter(function (y) { return y.id === h; })[0];
+      var cerrada = c.lecciones.filter(function (z) { return z.id === m[2]; })[0];
+      if (cerrada && !abierta(c, cerrada)) { l = x = null; history.replaceState(null, "", "#curso-" + c.id); }
       main.hidden = true; aula.hidden = false; document.body.classList.add("en-aula");
       if (pdf) verManual(c, pdf); else if (m[2] === "guia" && c.guia) verGuia(c, "guia"); else if (m[2] === "hizo" && c.hizo) verGuia(c, "hizo"); else if (l && m[3] === "fin") verFin(c, l); else if (x) verPaso(c, x); else verCurso(c);
       document.title = c.n + (x ? ", " + rotulo(c, l).toLowerCase() : "") + " | Pueblo de Dios";
