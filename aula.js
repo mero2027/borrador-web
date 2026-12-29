@@ -39,7 +39,7 @@
   // Tapas: en fotos/c-<curso>.jpg
   var ALT = {
     discipulado: "El pastor Carlos enseñando en el culto", familia: "Un matrimonio de la iglesia sonriendo", liderazgo: "Los pastores juntos, uno al lado del otro",
-    finanzas: "Una mano escribiendo en un cuaderno", historia: "El pastor Esteban leyendo el acta en el culto", teologia: "El pastor Carlos frente al atril"
+    finanzas: "Una mano escribiendo en un cuaderno", historia: "El pastor Esteban leyendo el acta en el culto", teologia: "El pastor Esteban hablando en el culto"
   };
   function tapa(id) { return '<span class="tapa-curso"><img src="fotos/c-' + id + '.jpg" width="1200" height="750" alt="' + ALT[id] + '"></span>'; }
 
