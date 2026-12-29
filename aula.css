@@ -279,3 +279,9 @@ body.en-aula .cabecera { position: static; }
 /* Televisor y pantallas muy grandes: todo más grande */
 @media (min-width: 1800px) { html { font-size: 137.5%; } }
 @media (prefers-reduced-motion: reduce) { .avance i { transition: none; } }
+.curso-para { margin-top: .35rem; line-height: 1.35; font-size: 1rem; }
+.curso:not(.curso--prox) { display: flex; flex-direction: column; }
+.curso:not(.curso--prox) .curso-tapa { position: static; height: 8rem; }
+.curso:not(.curso--prox) .curso-tapa img { -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 60%); mask-image: linear-gradient(to top, transparent 2%, #000 60%); }
+.curso:not(.curso--prox) .curso-datos { width: auto; max-width: none; grid-template-columns: minmax(0, 1fr); padding: .2rem 1.25rem 1rem; background: none; }
+@media (min-width: 46rem) { .curso:not(.curso--prox) { grid-column: span 3; } .curso:not(.curso--prox) .curso-tapa { height: 11rem; } }

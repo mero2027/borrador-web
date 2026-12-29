@@ -45,12 +45,12 @@
 
   // ---------- Catálogo ----------
   var CURSOS = [
-    { id: "discipulado", n: "Discipulado", manual: "Consolidado como discípulo", dato: "8 lecciones, una por semana", listo: 1 },
-    { id: "familia", n: "Familia", manual: "Enseñado como Discípulo 1 – Familia", dato: "10 temas", listo: 1 },
-    { id: "liderazgo", n: "Liderazgo", manual: "Preparado para servir", dato: "8 clases de una hora", listo: 1 },
+    { id: "discipulado", n: "Discipulado", manual: "Consolidado como discípulo", dato: "8 lecciones, una por semana", listo: 1, para: "El que recién empieza con Jesús, o quiere empezar de nuevo.", antes: "Nada. Se empieza por acá." },
+    { id: "familia", n: "Familia", manual: "Enseñado como Discípulo 1 – Familia", dato: "10 temas", listo: 1, para: "El que quiere vivir mejor en su casa y con los suyos.", antes: "Discipulado." },
+    { id: "teologia", n: "Teología 1", manual: "Creo en Jesús. ¿Y ahora?", dato: "7 clases de una hora. Teología 2 y 3, próximamente", listo: 1, para: "El que ya cree en Jesús y quiere entender lo básico.", antes: "Discipulado." },
+    { id: "liderazgo", n: "Liderazgo", manual: "Preparado para servir", dato: "8 clases de una hora", listo: 1, para: "El que quiere encontrar su lugar para servir.", antes: "Discipulado, Familia y Teología 1." },
     { id: "finanzas", n: "Finanzas del reino" },
-    { id: "historia", n: "Historia de la iglesia" },
-    { id: "teologia", n: "Teología 1", manual: "Creo en Jesús. ¿Y ahora?", dato: "7 clases de una hora. Teología 2 y 3, próximamente", listo: 1 }
+    { id: "historia", n: "Historia de la iglesia" }
   ];
   function info(id) { return CURSOS.filter(function (c) { return c.id === id; })[0]; }
   var DATOS = {}, espera = {};
@@ -98,6 +98,7 @@
         '<div class="curso-datos"><p class="curso-nivel">Nivel ' + (i + 1) + (i ? "" : ", se empieza por acá") + "</p><h3>" +
         (c.listo ? '<a href="#curso-' + c.id + '">' + c.n + "</a>" : c.n) + "</h3>" +
         (c.dato ? '<p class="curso-dato">' + c.dato + "</p>" : "") +
+        (c.para ? '<p class="curso-para"><b>Para quién:</b> ' + c.para + '</p><p class="curso-para"><b>Antes recomendamos:</b> ' + c.antes + "</p>" : "") +
         (c.listo ? '<span class="curso-entrar" aria-hidden="true">' + (de ? "Seguir" : "Entrar") + "</span>" : '<p class="proximamente">Próximamente</p>') + "</div></li>";
     }).join("");
     // portada: solo aparece si la persona ya dejó algo empezado

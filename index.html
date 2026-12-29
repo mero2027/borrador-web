@@ -590,6 +590,16 @@
       background: var(--papel); box-shadow: inset 0 3px 0 var(--sello);
     }
   }
+  .pasos-vision { display: grid; grid-auto-flow: column; grid-auto-columns: 66%; gap: 1.5rem; margin-inline: -1.25rem; padding: 0 1.25rem .5rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 1.25rem; counter-reset: paso; list-style: none; }
+  .pasos-vision li { position: relative; padding-top: 3.25rem; counter-increment: paso; scroll-snap-align: start; }
+  .pasos-vision li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--sol); color: var(--noche); font-weight: 800; font-size: 1.25rem; line-height: 1; }
+  .pasos-vision li:not(:last-child)::after { content: ""; position: absolute; left: 3rem; right: -1rem; top: 1.2rem; height: 2px; background: var(--sol); }
+  .pasos-vision h3 { font-size: 1.45rem; }
+  .pasos-vision li > p { margin-top: .2rem; line-height: 1.4; }
+  @media (min-width: 52rem) {
+    .pasos-vision { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-inline: 0; padding: 0; overflow: visible; }
+    .pasos-vision li:not(:last-child)::after { right: -1.5rem; }
+  }
 </style>
 </head>
 <body>
@@ -915,17 +925,14 @@
   <section class="seccion seccion--blanca" id="educacion">
     <div class="ancho">
       <h2>Educación</h2>
-      <p class="intro">Lo que aprendemos en la iglesia, abierto para el que quiera. No se vende nada ni hay que registrarse.</p>
-      <ol class="niveles bloque">
-        <li><a href="educacion.html#curso-discipulado">Discipulado</a></li>
-        <li><a href="educacion.html#curso-familia">Familia</a></li>
-        <li><a href="educacion.html#curso-liderazgo">Liderazgo</a></li>
-        <li>Finanzas del reino <small>Próximamente</small></li>
-        <li>Historia de la iglesia <small>Próximamente</small></li>
-        <li><a href="educacion.html#curso-teologia">Teología 1</a> <small>Teología 2 y 3, próximamente</small></li>
+      <p class="intro">Jesús salió a buscar a la gente, caminó con ella, le enseñó y después la mandó a hacer lo mismo con otros. Nosotros queremos hacer eso, en cuatro pasos y al ritmo de cada uno.</p>
+      <ol class="pasos-vision bloque">
+        <li><h3>Vení como estás</h3><p>Te buscamos porque nos importás. No tenés que cambiar nada antes de venir.</p></li>
+        <li><h3>Afirmate</h3><p>Das tus primeros pasos con Jesús, y alguien te acompaña.</p></li>
+        <li><h3>Crecé</h3><p>Aprendés a vivir como Jesús, en tu casa y con los demás.</p></li>
+        <li><h3>Salí a servir</h3><p>Encontrás tu lugar para servir y acompañás a otro, como hicieron con vos.</p></li>
       </ol>
-      <a class="boton entrar-educacion" href="educacion.html">Entrar a Educación</a>
-
+      <a class="boton entrar-educacion" href="educacion.html#educacion">Entrar a Educación</a>
     </div>
   </section>
 
