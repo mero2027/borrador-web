@@ -38,8 +38,8 @@
 
   // Tapas: en fotos/c-<curso>.jpg
   var ALT = {
-    discipulado: "Dos jóvenes subiendo juntos una escalera", familia: "Un papá y su hijo caminando de la mano", liderazgo: "Un joven ayudando a una compañera",
-    finanzas: "Una mano escribiendo en un cuaderno", historia: "Un hombre leyendo en una escalera de mármol", teologia: "Un joven leyendo en un aula"
+    discipulado: "El pastor Carlos enseñando en el culto", familia: "Un matrimonio de la iglesia sonriendo", liderazgo: "Los pastores juntos, uno al lado del otro",
+    finanzas: "Una mano escribiendo en un cuaderno", historia: "El pastor Esteban leyendo el acta en el culto", teologia: "El pastor Carlos frente al atril"
   };
   function tapa(id) { return '<span class="tapa-curso"><img src="fotos/c-' + id + '.jpg" width="1200" height="750" alt="' + ALT[id] + '"></span>'; }
 

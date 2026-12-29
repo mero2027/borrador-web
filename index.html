@@ -482,6 +482,15 @@
     .placa { grid-column: 2; grid-row: 1 / span 2; min-height: 25rem; padding: 2.5rem 2.75rem; }
   }
 
+  /* ---------- Pastores ---------- */
+  .equipo { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: 1.1rem; }
+  .equipo li { display: grid; justify-items: center; text-align: center; line-height: 1.25; }
+  .equipo img { display: block; width: 100%; max-width: 11rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: .6rem; }
+  .equipo strong { font-weight: 800; font-size: clamp(.9375rem, 2.4vw, 1.25rem); }
+  .equipo span { font-size: .875rem; color: var(--tinta-2); }
+  .foto-oracion { margin: 1.25rem 0 0; }
+  .foto-oracion img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem; }
+
   /* ---------- Testimonios ---------- */
   .testi-abrir {
     display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; width: 100%; padding: 1.1rem 1.25rem; text-align: left;
@@ -656,7 +665,7 @@
           <h2>Tu primera visita</h2>
           <p class="intro">Los domingos, media hora antes del culto, compartimos una merienda entre todos. Si venís por primera vez, es un buen momento para llegar: nos conocemos y pasamos juntos al culto.</p>
         </div>
-        <figure class="foto-real"><img src="fotos/merienda.jpg" width="1200" height="900" alt="Gente compartiendo una merienda alrededor de una mesa" loading="lazy"></figure>
+        <figure class="foto-real"><img src="fotos/bienvenida.jpg" style="object-position:50% 15%" width="960" height="720" alt="Tres personas de la iglesia saludando con la mano" loading="lazy"></figure>
       </div>
 
       <div class="tres bloque">
@@ -718,6 +727,16 @@
           </ul>
         </div>
       </div>
+      <div class="bloque" id="pastores">
+        <h3 class="subtitulo">Nuestros pastores</h3>
+        <p class="subintro">Si es tu primera vez, acercate a cualquiera de ellos y presentate.</p>
+        <ul class="equipo">
+          <li><img src="fotos/p-elizabeth.jpg" width="400" height="400" alt="Pastora Elizabeth" loading="lazy"><strong>Elizabeth</strong><span>Pastora</span></li>
+          <li><img src="fotos/p-alejandro.jpg" width="400" height="400" alt="Pastor Alejandro" loading="lazy"><strong>Alejandro</strong><span>Pastor</span></li>
+          <li><img src="fotos/p-esteban.jpg" width="400" height="400" alt="Pastor Esteban" loading="lazy"><strong>Esteban</strong><span>Pastor</span></li>
+          <li><img src="fotos/p-rut.jpg" width="400" height="400" alt="Pastora Rut" loading="lazy"><strong>Rut</strong><span>Pastora</span></li>
+        </ul>
+      </div>
       <figure class="foto-real foto-salon"><img src="fotos/salon.jpg" width="1280" height="720" alt="Nuestro salón, con la gente saludándose al terminar el culto" loading="lazy"></figure>
     </div>
   </section>
@@ -747,17 +766,17 @@
           <p class="area-texto">Para jóvenes de 18 en adelante: amistad, preguntas de verdad y fe para la vida de todos los días.</p>
           <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Nos juntamos los sábados a las 12:30. Vení directo.</span></div></li>
         <li id="hombres">
-          <figure class="area-foto"><img src="fotos/g-hombres.jpg" width="960" height="384" alt="Hombres orando juntos" loading="lazy"></figure>
+          <figure class="area-foto"><img src="fotos/g-hombres.jpg" width="960" height="384" alt="Un hombre orando, con la mano de otro en el hombro" loading="lazy"></figure>
           <h4>Hombres</h4>
           <p class="area-texto">Para varones de todas las edades: charlas sinceras, algo rico para comer y amigos para la semana.</p>
           <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="mujeres">
-          <figure class="area-foto"><img src="fotos/g-mujeres.jpg" width="960" height="384" alt="Mujeres en una mesa de estudio" loading="lazy"></figure>
+          <figure class="area-foto"><img src="fotos/g-mujeres.jpg" width="960" height="384" alt="Mujeres de la iglesia sonriendo durante el culto" loading="lazy"></figure>
           <h4>Mujeres</h4>
           <p class="area-texto">Para mujeres de todas las edades: compartir lo que viven, orar juntas y acompañarse.</p>
           <div class="sumarme"><a class="boton boton--chico" href="#contacto" data-sumarme>Quiero sumarme</a><span class="aclara">Vení el domingo a las 18:30 y preguntá por este grupo.</span></div></li>
         <li id="matrimonios">
-          <figure class="area-foto"><img src="fotos/g-matrimonios.jpg" width="960" height="384" alt="Manos de una pareja sobre una Biblia" loading="lazy"></figure>
+          <figure class="area-foto"><img src="fotos/g-matrimonios.jpg" width="960" height="384" alt="Un matrimonio riéndose en el culto" loading="lazy"></figure>
           <h4>Matrimonios</h4>
           <p class="area-texto">Para parejas casadas o que piensan casarse: herramientas para cuidar la pareja y la familia.</p>
           <p class="relacion">Va bien con el curso <a href="educacion.html#curso-familia">Familia</a>.</p>
@@ -881,6 +900,7 @@
         <div>
           <h2>¿Querés que oremos por vos?</h2>
           <p class="intro">No hace falta que sepas orar ni que vengas a la iglesia. Decilo con tus palabras. Dios es Padre, y le importa lo que te pasa.</p>
+        <figure class="foto-oracion"><img src="fotos/oracion.jpg" width="960" height="540" alt="Gente de la iglesia orando con las manos levantadas" loading="lazy"></figure>
         </div>
         <form class="pedido" id="pedido" novalidate>
           <label class="campo">Tu nombre (si querés)
