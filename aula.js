@@ -45,7 +45,7 @@
 
   // ---------- Catálogo ----------
   var CURSOS = [
-    { id: "discipulado", n: "Discipulado", manual: "Consolidado como discípulo", dato: "8 lecciones, una por semana", listo: 1, para: "El que recién empieza con Jesús, o quiere empezar de nuevo.", antes: "Nada. Se empieza por acá." },
+    { id: "discipulado", n: "Discipulado", manual: "Consolidado como discípulo", dato: "8 lecciones, una por semana", listo: 1, pdf: 1, para: "El que recién empieza con Jesús, o quiere empezar de nuevo.", antes: "Nada. Se empieza por acá." },
     { id: "familia", n: "Familia", manual: "Enseñado como Discípulo 1 – Familia", dato: "10 temas", listo: 1, para: "El que quiere vivir mejor en su casa y con los suyos.", antes: "Discipulado." },
     { id: "teologia", n: "Teología 1", manual: "Creo en Jesús. ¿Y ahora?", dato: "7 clases de una hora. Teología 2 y 3, próximamente", listo: 1, para: "El que ya cree en Jesús y quiere entender lo básico.", antes: "Discipulado." },
     { id: "liderazgo", n: "Liderazgo", manual: "Preparado para servir", dato: "8 clases de una hora", listo: 1, para: "El que quiere encontrar su lugar para servir.", antes: "Discipulado, Familia y Teología 1." },
@@ -72,11 +72,12 @@
   }
   // ---------- Filtro de cada curso: las opciones están en filtros.js ----------
   function filtro(id) { return (window.FILTROS || {})[id]; }
-  function versiones(id) { var f = filtro(id); return f ? f.opciones.concat(f.general || []) : []; }
+  function versiones(id) { var f = filtro(id); return f ? f.opciones.concat(f.general || []) : info(id).pdf ? [{ v: "" }] : []; }   // pdf: 1 en el catálogo: un solo manual, sin elegir
   function elegido(id) { return versiones(id).filter(function (m) { return (m.v || "general") === M.f[id]; })[0]; }
   function archivo(id, m) { return "manuales/" + id + (m.v ? "-" + m.v : ""); }
   function verManuales(c) {
-    var f = filtro(c.id), suyo = elegido(c.id); if (!f) return "";
+    var f = filtro(c.id), suyo = elegido(c.id);
+    if (!f) return !info(c.id).pdf ? "" : '<section class="manuales" aria-labelledby="manuales-t"><div class="manuales-t"><h2 id="manuales-t">El manual</h2></div><ul style="grid-template-columns:minmax(0,10rem)"><li><a href="#' + c.id + '-manual-general"><img src="manuales/' + c.id + '.jpg" width="362" height="513" alt=""><span>Verlo o descargarlo</span></a></li></ul></section>';
     return '<section class="manuales" aria-labelledby="manuales-t"><div class="manuales-t"><h2 id="manuales-t">' + f.titulo + '</h2><button class="enlace" type="button" data-otra>' + f.cambiar + "</button></div><ul>" + versiones(c.id).map(function (m) {
       return '<li' + (m === suyo ? ' class="suyo"' : "") + '><a href="#' + c.id + "-manual-" + (m.v || "general") + '"><img src="' + archivo(c.id, m) + '.jpg" width="362" height="513" alt=""><span>' + m.t + (m === suyo ? "<small>El tuyo</small>" : "") + "</span></a></li>";
     }).join("") + "</ul></section>";
@@ -148,7 +149,7 @@
       (n ? barraAvance(n, t.length) + '<p class="avance-txt">Hiciste ' + n + " de " + t.length + " pasos</p>" : "") +
       '<div class="acciones">' + (sigue ? '<a class="boton boton--sol" href="#' + ir + '">Seguir donde quedé</a>' : '<button class="boton boton--sol" type="button" data-quiero>Quiero hacerlo</button>') + '<a class="boton boton--clara"' + avisar("Hola, quiero un tutor para " + c.n + "." + edad(c.id)) + '>Quiero un tutor</a>' + "</div></div>" + tapa(c.id) + "</div></section>" +
       '<div class="ancho curso-cuerpo"><section>' + verManuales(c) + '<h2>El recorrido</h2>' + recorrido(c) + '</section><aside><h2>Cómo se hace</h2><ol class="como"><li>Leés una parte corta.</li><li>Hacés la tarea ahí mismo.</li><li>Tocás "Listo, sigo" y pasás a lo que viene.</li></ol><p class="aclara-aula">Lo que escribís queda guardado solo en este aparato.</p>' +
-      '<h2>Recursos</h2><ul class="recursos">' + (filtro(c.id) ? "" : '<li><strong>Manual en PDF</strong><span>' + c.manual + '</span><span class="proximamente">Próximamente</span></li>') +
+      '<h2>Recursos</h2><ul class="recursos">' + (filtro(c.id) ? "" : i.pdf ? '<li><strong><a href="manuales/' + c.id + '.pdf" download>Descargar el manual en PDF</a></strong></li>' : '<li><strong>Manual en PDF</strong><span>' + c.manual + '</span><span class="proximamente">Próximamente</span></li>') +
       (c.guia ? '<li><strong><a href="#' + c.id + '-guia">' + c.guia.t + "</a></strong></li>" : "") + (c.hizo ? '<li><strong><a href="#' + c.id + '-hizo">' + c.hizo.t + "</a></strong></li>" : "") + "</ul></aside></div>" + dialogo(c, ir);
     var otra = $("[data-otra]", aula); if (otra) otra.addEventListener("click", function () { preguntar(c); scrollTo(0, 0); $("h1", aula).focus({ preventScroll: true }); });
     var d = $("dialog", aula), q = $("[data-quiero]", aula);
@@ -303,7 +304,7 @@
   function verManual(c, m) {
     var ruta = archivo(c.id, m) + ".pdf", vivo = true, doc = null, tarea = null, ojo = null, yo;
     aula.className = "en-paso en-manual c-" + c.id;
-    aula.innerHTML = '<div class="aula-barra"><div class="aula-barra-fila"><a class="aula-volver" href="#curso-' + c.id + '">' + c.n + '</a><h1 tabindex="-1">' + (m.v ? m.t : "Manual general") + "</h1>" +
+    aula.innerHTML = '<div class="aula-barra"><div class="aula-barra-fila"><a class="aula-volver" href="#curso-' + c.id + '">' + c.n + '</a><h1 tabindex="-1">' + (m.v ? m.t : filtro(c.id) ? "Manual general" : c.manual) + "</h1>" +
       (/claude/.test(location.hostname) ? "" : '<a class="aula-abre" href="' + ruta + '" download>Descargar</a>') + '</div></div><div class="hojas"><p class="hojas-estado" role="status">Abriendo el manual…</p></div>';
     var caja = $(".hojas", aula), estado = $(".hojas-estado", aula);
     cierraLector = yo = function () { vivo = false; if (ojo) ojo.disconnect(); if (tarea) tarea.destroy().catch(function () {}); if (cierraLector === yo) cierraLector = null; };
