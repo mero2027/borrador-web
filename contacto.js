@@ -1,3 +1,7 @@
+// La dirección vieja (github.io) lleva sola a la nueva, en la misma página y sección
+if (/\.github\.io$/.test(location.hostname)) {
+  location.replace("https://pueblodedios.pages.dev" + location.pathname.replace(/^\/[^\/]+/, "") + location.search + location.hash);
+}
 // Datos de contacto de la iglesia. Es el único lugar donde se cargan: de acá los toma toda la web.
 // Lo que queda vacío no se muestra.
 window.IGLESIA = {
